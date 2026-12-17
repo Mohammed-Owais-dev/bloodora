@@ -1,47 +1,81 @@
 const menu = document.querySelector('.menu');
-menu.addEventListener('click', () => {
+menu?.addEventListener('click', () => {
   const open = document.getElementById('nav').classList.toggle('open');
-  menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-expanded', String(open));
 });
 
-// Show the right links for the person who is logged in
 (async () => {
-  const root = location.pathname.includes('/pages/') ? '' : 'pages/';
+  const inPages = location.pathname.includes('/pages/');
+  const root = inPages ? '' : 'pages/';
   const nav = document.getElementById('nav');
-  const link = (page, text, parent = nav) => {
-    const a = Object.assign(document.createElement('a'), { href: root + page, textContent: text });
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.body.classList.add('page-' + here.replace('.html', ''));
+  const makeLink = (page, label, parent = nav) => {
+    const a = Object.assign(document.createElement('a'), { href: root + page, textContent: label });
     parent.append(a);
     return a;
   };
-  const here = location.pathname.split('/').pop();
-  document.body.classList.add('page-' + (here.replace('.html', '') || 'index'));
-  const before = nav.querySelector('a[href$="login.html"]');
-  const extra = [['contact.html', 'Contact']];
-if (!nav.querySelector('a[href$="register.html"]')) extra.unshift(['account.html', 'Donate']);
-for (const [page, text] of extra) nav.insertBefore(link(page, text), before);
 
-  const { data } = await db.auth.getSession();
-  if (data.session) {
-    nav.querySelectorAll('a[href$="login.html"]').forEach(a => a.remove());
-    nav.querySelectorAll('a[href$="register.html"]').forEach(a => { a.href = root + 'account.html#donor'; });
-    link('account.html', 'My account');
-    const { data: role } = await db.from('profiles').select('role').eq('id', data.session.user.id).maybeSingle();
-    if (role) link(`${role.role}-dashboard.html`, 'Dashboard');
-    link('login.html', 'Log out').onclick = async e => {
-      e.preventDefault();
-      await db.auth.signOut();
-      location.href = root + 'login.html';
-    };
-  }
-  nav.querySelector(`a[href$="${here}"]`)?.setAttribute('aria-current', 'page');
-})();
-// Home tab
-(() => {
-  const inPages = location.pathname.includes('/pages/');
   const home = Object.assign(document.createElement('a'), {
-    href: inPages ? '../index.html' : 'index.html',
-    textContent: 'Home'
+    href: inPages ? '../index.html' : 'index.html', textContent: 'Home'
   });
-  if (!inPages) home.setAttribute('aria-current', 'page');
-  document.getElementById('nav').prepend(home);
+  nav.prepend(home);
+  if (!nav.querySelector('a[href$="contact.html"]')) makeLink('contact.html', 'Contact');
+  const { data: { session } } = await db.auth.getSession();
+
+  if (!session) {
+    nav.querySelector('a[href$="login.html"]')?.setAttribute('aria-current', here === 'login.html' ? 'page' : '');
+    return;
+  }
+
+  nav.querySelectorAll('a[href$="login.html"],a[href$="register.html"]').forEach(a => a.remove());
+  const profile = document.createElement('div');
+  profile.className = 'profile-menu';
+  const toggle = document.createElement('button');
+  toggle.className = 'profile-trigger';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label', 'Open profile menu');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>';
+  const dropdown = document.createElement('div');
+  dropdown.className = 'profile-dropdown';
+  dropdown.hidden = true;
+  const item = (page, label) => {
+    const a = document.createElement('a');
+    a.href = root + page;
+    a.textContent = label;
+    dropdown.append(a);
+  };
+  item('account.html', 'Profile');
+  item('security.html', 'Security');
+  item('notifications.html', 'Notifications');
+  const logout = document.createElement('button');
+  logout.type = 'button';
+  logout.textContent = 'Logout';
+  logout.onclick = async () => {
+    const { error } = await db.auth.signOut();
+    if (error) return alert(error.message);
+    location.href = root + 'login.html';
+  };
+  dropdown.append(logout);
+  toggle.onclick = () => {
+    const open = dropdown.hidden;
+    dropdown.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  document.addEventListener('click', e => {
+    if (!profile.contains(e.target)) {
+      dropdown.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  profile.append(toggle, dropdown);
+  nav.append(profile);
+
+  const { data: role } = await db.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
+  if (role?.role) makeLink(role.role + '-dashboard.html', 'Dashboard', nav);
+  nav.querySelectorAll('a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    if (href.endsWith(here)) a.setAttribute('aria-current', 'page');
+  });
 })();
