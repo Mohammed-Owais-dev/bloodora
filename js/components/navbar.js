@@ -28,7 +28,9 @@ menu?.addEventListener('click', () => {
     return;
   }
 
-  nav.querySelectorAll('a[href$="login.html"],a[href$="register.html"]').forEach(a => a.remove());
+  nav.querySelectorAll('a[href$="login.html"]').forEach(a => a.remove());
+  nav.querySelectorAll('a[href$="register.html"]').forEach(a => { a.href = root + 'account.html#donor'; a.textContent = 'Donate'; });
+  if (!nav.querySelector('a[href$="account.html#donor"]')) makeLink('account.html#donor', 'Donate');
   const profile = document.createElement('div');
   profile.className = 'profile-menu';
   const toggle = document.createElement('button');
