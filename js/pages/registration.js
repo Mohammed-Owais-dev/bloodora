@@ -33,10 +33,18 @@ async function sendEmailOtp(){if(!canSend('email'))return false;const {error}=aw
 async function sendPhoneOtp(){const phone=val('phone');if(!/^\+[1-9]\d{7,14}$/.test(phone)){msg.textContent='Enter phone number with country code, such as +919876543210.';return false;}if(!canSend('phone'))return false;const {error}=await db.auth.updateUser({phone});if(error){msg.textContent=error.message;return false;}msg.textContent='SMS OTP sent.';return true;}
 async function nextStep(){if(!validStep())return;msg.textContent='';if(step===1){show(2);return;}if(step===2){if(await sendEmailOtp())show(3);return;}if(step===3){const {data,error}=await db.auth.verifyOtp({email:val('email'),token:val('email_otp'),type:'email'});if(error){msg.textContent=error.message;return;}if(!data.session){msg.textContent='Email verification did not create a session. Check Supabase email OTP settings.';return;}show(4);return;}if(step===4){const digits=phoneInput.value.replace(/\D/g,'');if(!/^\d{7,14}$/.test(digits)||fullPhone().length>16){msg.textContent='Enter a valid phone number without the country code.';return;}phoneVerified=false;show(6);return;}if(step===5){const {data,error}=await db.auth.verifyOtp({phone:val('phone'),token:val('phone_otp'),type:'phone_change'});if(error){msg.textContent=error.message;return;}phoneVerified=true;show(6);return;}if(step<8){show(step+1);return;}await createAccount();}
 async function createAccount(){const {data:{session}}=await db.auth.getSession();if(!session){msg.textContent='Your verification session expired. Please restart registration.';return;}if(!googleUser){const {error}=await db.auth.updateUser({password:val('password')});if(error){msg.textContent=error.message;return;}}const d=draft(),user=session.user;const fullName=googleUser?(user.user_metadata?.full_name||user.user_metadata?.name||[d.first_name,d.last_name].filter(Boolean).join(' ')):[d.first_name,d.last_name].filter(Boolean).join(' ');const mobile=country.value==='IN'?phoneInput.value.replace(/\D/g,''):fullPhone();const {error}=await db.from('accounts').upsert({user_id:user.id,full_name:fullName,mobile,blood_group:d.blood_group,dob:d.dob,gender:d.gender,state:d.state,district:d.district,city:d.city,pin:d.pin,terms_accepted_at:new Date().toISOString()});if(error){msg.textContent=error.message;return;}sessionStorage.removeItem(draftKey);location.href='account.html?registered=1';}
-document.querySelector('#next').addEventListener('click',nextStep);
+let submitting=false;
+document.querySelector('#next').addEventListener('click',async()=>{
+ if(submitting)return;
+ submitting=true;
+ const button=document.querySelector('#next');
+ button.disabled=true;
+ try{await nextStep();}catch(error){msg.textContent=error.message||'Could not complete registration. Please try again.';}
+ finally{submitting=false;button.disabled=false;}
+});
 document.querySelector('#back').addEventListener('click',()=>{if(step>1)show(step===6?4:step-1);});
 document.querySelector('#resend-email').addEventListener('click',sendEmailOtp);
 
 document.querySelector('#google-signup').addEventListener('click',async()=>{saveDraft();const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)msg.textContent=error.message;});
 form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
-(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);updateCountryLabel();})();
+(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);})();
