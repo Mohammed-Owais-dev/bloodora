@@ -54,11 +54,21 @@ menu?.addEventListener('click', () => {
   const logout = document.createElement('button');
   logout.type = 'button';
   logout.textContent = 'Logout';
-  logout.onclick = async () => {
-    const { error } = await db.auth.signOut();
-    if (error) return alert(error.message);
-    location.href = root + 'login.html';
-  };
+  logout.addEventListener('click', async () => {
+    logout.disabled = true;
+    logout.textContent = 'Logging out…';
+    try {
+      // Clear this browser's Supabase session immediately; remote sign-out
+      // can fail independently and should not leave the user signed in here.
+      const { error } = await db.auth.signOut({ scope: 'local' });
+      if (error) throw error;
+      location.replace(new URL(root + 'login.html', window.location.href).href);
+    } catch (error) {
+      logout.disabled = false;
+      logout.textContent = 'Logout';
+      alert('Could not log out: ' + (error?.message || 'Please try again.'));
+    }
+  });
   dropdown.append(logout);
   toggle.onclick = () => {
     const open = dropdown.hidden;
