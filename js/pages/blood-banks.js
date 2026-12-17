@@ -8,7 +8,7 @@ function pin(lat, lng, text, color) {
   label.textContent = text;
   return L.circleMarker([lat, lng], { color }).bindPopup(label);
 }
-function show() {
+function show({ fit = true } = {}) {
   $('#list').replaceChildren();
   verifiedLayer.clearLayers();
   say(banks.length ? `${banks.length} verified blood bank(s) listed.` : 'No verified blood banks listed yet.');
@@ -21,7 +21,7 @@ function show() {
     const dir = add(card, 'a', 'Get directions'); dir.href = directions(b.lat, b.lng); dir.target = '_blank'; dir.rel = 'noopener';
     pin(b.lat, b.lng, b.name, '#e11d3f').addTo(verifiedLayer);
   }
-  if (verifiedLayer.getLayers().length) map.fitBounds(verifiedLayer.getBounds(), { padding: [30,30], maxZoom: 13 });
+  if (fit && verifiedLayer.getLayers().length) map.fitBounds(verifiedLayer.getBounds(), { padding: [30,30], maxZoom: 13 });
 }
 async function findNearby(lat, lng) {
   const at = `(around:5000,${lat},${lng})`;
@@ -50,7 +50,7 @@ $('#near').onclick = () => {
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     const here = L.latLng(coords.latitude, coords.longitude);
     banks.sort((a,b) => here.distanceTo([a.lat,a.lng]) - here.distanceTo([b.lat,b.lng]));
-    map.setView(here, 13); show(); findNearby(here.lat, here.lng);
+    show({ fit: false }); map.setView(here, 13); findNearby(here.lat, here.lng);
   }, () => say('Allow location access to find places near you.'), { enableHighAccuracy:true, timeout:12000 });
 };
 (async () => {
