@@ -110,3 +110,14 @@ menu?.addEventListener('click', () => {
     if (href.endsWith(here)) a.setAttribute('aria-current', 'page');
   });
 })();
+// Keep the login tab last for signed-out visitors, even after dynamic links.
+(() => {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const keepLoginLast = () => {
+    const login = nav.querySelector('a[href$="login.html"]');
+    if (login && nav.lastElementChild !== login) nav.append(login);
+  };
+  keepLoginLast();
+  new MutationObserver(keepLoginLast).observe(nav, { childList: true });
+})();
