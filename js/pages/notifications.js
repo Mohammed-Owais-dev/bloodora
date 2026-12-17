@@ -26,7 +26,7 @@
     }
   }
   await load();
-  db.channel('my-notifications').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications' }, payload => {
+  db.channel('my-notifications').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + user.id }, payload => {
     if (payload.new.user_id) load();
   }).subscribe();
 })();
