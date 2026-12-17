@@ -58,26 +58,30 @@ menu?.addEventListener('click', () => {
     logout.disabled = true;
     logout.textContent = 'Logging out…';
     const loginUrl = new URL(root + 'login.html', window.location.href).href;
+
     try {
-      const { data, error: sessionError } = await db.auth.getSession();
-      if (sessionError) throw sessionError;
-
-      // A missing session means this browser is already logged out.
-      if (!data.session) {
-        location.replace(loginUrl);
-        return;
-      }
-
+      // Sign out this browser's session through Supabase first.
       const { error } = await db.auth.signOut({ scope: 'local' });
-      // Supabase can report "Auth session missing" if the session expired
-      // between getSession() and signOut(). Treat that as already signed out.
-      if (error && !/auth session missing/i.test(error.message || '')) throw error;
-      location.replace(loginUrl);
+      if (error && !/auth session missing/i.test(error.message || '')) {
+        throw error;
+      }
     } catch (error) {
-      logout.disabled = false;
-      logout.textContent = 'Logout';
-      alert('Could not log out: ' + (error?.message || 'Please try again.'));
+      // Even if the session has expired or Supabase cannot revoke it,
+      // remove this project's persisted browser token below.
+      console.warn('Supabase sign-out response:', error?.message || error);
     }
+
+    try {
+      // Supabase JS v2 persists the session under this project-specific key.
+      const authKey = 'sb-lpzmbspvagjlggpsijyh-auth-token';
+      localStorage.removeItem(authKey);
+      sessionStorage.removeItem(authKey);
+    } catch (storageError) {
+      console.warn('Could not clear persisted auth storage:', storageError);
+    }
+
+    // Replace the current page so Back does not restore an authenticated view.
+    window.location.replace(loginUrl);
   });
   dropdown.append(logout);
   toggle.onclick = () => {
