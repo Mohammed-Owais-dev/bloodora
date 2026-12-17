@@ -75,7 +75,10 @@ menu?.addEventListener('click', () => {
   nav.append(profile);
 
   const { data: role } = await db.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
-  if (role?.role) {\n    const dashboard = makeLink(role.role + '-dashboard.html', 'Dashboard', nav);\n    nav.insertBefore(dashboard, profile);\n  }
+  if (role?.role) {
+    const dashboard = makeLink(role.role + '-dashboard.html', 'Dashboard', nav);
+    nav.insertBefore(dashboard, profile);
+  }
   nav.querySelectorAll('a').forEach(a => {
     const href = a.getAttribute('href') || '';
     if (href.endsWith(here)) a.setAttribute('aria-current', 'page');
