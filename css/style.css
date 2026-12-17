@@ -44,3 +44,19 @@ footer{padding:2rem 6vw;background:var(--night);color:#fff}
 .link{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:var(--wine);margin-bottom:.8rem}
 @media(max-width:1100px){.menu{display:block}.bar nav{display:none;width:100%;flex-direction:column}.bar nav.open{display:flex}}
 .bar nav a[aria-current]{color:var(--red);background-size:100% 2px} footer a{color:#ffb3bd} .check a{text-decoration:underline}
+
+
+/* Sticky footer layout and account dropdown */
+html,body{min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
+body>footer{margin-top:auto}
+.profile-menu{position:relative;display:inline-flex;align-items:center}
+.profile-trigger{width:44px;height:44px;border:1px solid #f3c6cd;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;cursor:pointer}
+.profile-trigger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);z-index:1300;min-width:180px;padding:.5rem;background:#fff;border:1px solid #f3c6cd;border-radius:14px;box-shadow:0 12px 35px #5a071622}
+.profile-dropdown[hidden]{display:none}
+.profile-dropdown a,.profile-dropdown button{display:block;width:100%;padding:.65rem .8rem;border:0;border-radius:9px;background:transparent;color:var(--ink);text-align:left;text-decoration:none;font:700 .95rem Manrope,sans-serif;cursor:pointer}
+.profile-dropdown a:hover,.profile-dropdown button:hover{background:var(--rose)}
+.notice{margin:.75rem 0;padding:.8rem 1rem;border-radius:12px;background:#fff0f2;color:var(--wine)}
+button:disabled{opacity:.6;cursor:wait}
