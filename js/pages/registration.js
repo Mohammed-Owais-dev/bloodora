@@ -24,7 +24,7 @@ function updateCountryLabel(){const c=countries.find(x=>x[0]===country.value)||c
 country.addEventListener('change',updateCountryLabel);updateCountryLabel();
 phoneInput.style.cssText='min-width:0;width:100%;border:0!important;outline:0;background:transparent;padding:12px;box-shadow:none;';
 phoneInput.type='tel';phoneInput.placeholder='Phone number';phoneInput.removeAttribute('pattern');phoneInput.autocomplete='tel-national';
-const phoneNote=document.createElement('p');phoneNote.textContent='Contact number only — not verified by SMS.';phoneInput.after(phoneNote);
+const phoneNote=document.createElement('p');phoneNote.textContent='Contact number only — not verified by SMS.';phoneLabel.after(phoneNote);phoneNote.className='signup-muted';
 function fullPhone(){return countries.find(c=>c[0]===country.value)[1]+phoneInput.value.replace(/\D/g,'');}
 function val(name){return form.elements[name].value.trim();}
 function validStep(){const current=steps.find(s=>Number(s.dataset.step)===step);for(const el of current.querySelectorAll('input,select')){if(el.type==='checkbox'&&!el.checked){el.reportValidity();return false;}if(!el.checkValidity()){el.reportValidity();return false;}}if(step===8&&!googleUser&&val('password')!==val('confirm_password')){msg.textContent='Passwords do not match.';return false;}if(step===6){const dob=new Date(val('dob')+'T00:00:00');if(!val('dob')||Number.isNaN(dob.getTime())||dob>new Date()){msg.textContent='Enter a valid date of birth.';return false;}}return true;}
