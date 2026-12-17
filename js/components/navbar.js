@@ -57,12 +57,22 @@ menu?.addEventListener('click', () => {
   logout.addEventListener('click', async () => {
     logout.disabled = true;
     logout.textContent = 'Logging out…';
+    const loginUrl = new URL(root + 'login.html', window.location.href).href;
     try {
-      // Clear this browser's Supabase session immediately; remote sign-out
-      // can fail independently and should not leave the user signed in here.
+      const { data, error: sessionError } = await db.auth.getSession();
+      if (sessionError) throw sessionError;
+
+      // A missing session means this browser is already logged out.
+      if (!data.session) {
+        location.replace(loginUrl);
+        return;
+      }
+
       const { error } = await db.auth.signOut({ scope: 'local' });
-      if (error) throw error;
-      location.replace(new URL(root + 'login.html', window.location.href).href);
+      // Supabase can report "Auth session missing" if the session expired
+      // between getSession() and signOut(). Treat that as already signed out.
+      if (error && !/auth session missing/i.test(error.message || '')) throw error;
+      location.replace(loginUrl);
     } catch (error) {
       logout.disabled = false;
       logout.textContent = 'Logout';
