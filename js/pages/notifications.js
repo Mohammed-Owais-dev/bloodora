@@ -1,5 +1,5 @@
 (async () => {
-  await requireUser();
+  const user = await requireUser();
   const list = $('#list');
   async function load() {
     say('Loading notifications…');
