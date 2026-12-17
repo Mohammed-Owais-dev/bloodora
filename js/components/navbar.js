@@ -20,9 +20,9 @@ menu?.addEventListener('click', () => {
     href: inPages ? '../index.html' : 'index.html', textContent: 'Home'
   });
   nav.prepend(home);
+  if (!nav.querySelector('a[href$="contact.html"]')) makeLink('contact.html', 'Contact');
   const loginLink = nav.querySelector('a[href$="login.html"]');
   if (loginLink) nav.append(loginLink);
-  if (!nav.querySelector('a[href$="contact.html"]')) makeLink('contact.html', 'Contact');
   const { data: { session } } = await db.auth.getSession();
 
   if (!session) {
