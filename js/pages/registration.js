@@ -1,7 +1,7 @@
 const form=document.querySelector('#signup-form');
 const steps=[...document.querySelectorAll('[data-step]')];
 const msg=document.querySelector('#msg');
-const draftKey='bloodlink-registration-draft';
+const draftKey='BloodOra-registration-draft';
 let step=1,googleUser=false,phoneVerified=false;
 const draft=()=>Object.fromEntries([...form.elements].filter(x=>x.name&&x.type!=='button'&&x.type!=='checkbox'&&!['password','confirm_password','email_otp','phone_otp'].includes(x.name)).map(x=>[x.name,x.value]));
 function saveDraft(){try{sessionStorage.setItem(draftKey,JSON.stringify({...draft(),terms:form.elements.terms.checked,step,googleUser,phoneVerified}));}catch{}}
