@@ -14,7 +14,16 @@ const countries=[['IN','+91','India'],['US','+1','United States'],['GB','+44','U
 const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
 const country=document.createElement('select');country.name='phone_country';country.setAttribute('aria-label','Phone country code');
 for(const [iso,code,name] of countries){const o=document.createElement('option');o.value=iso;o.textContent=flag(iso)+' '+code+' '+name;country.append(o);}
-phoneInput.before(country);phoneInput.type='tel';phoneInput.placeholder='Phone number';phoneInput.removeAttribute('pattern');phoneInput.autocomplete='tel-national';
+const phoneWrap=document.createElement('div');phoneWrap.style.cssText='display:flex;align-items:center;border:1px solid #d9caca;border-radius:12px;overflow:hidden;background:var(--input-bg, transparent);position:relative;';
+phoneInput.before(phoneWrap);
+const countryWrap=document.createElement('div');countryWrap.style.cssText='position:relative;display:flex;align-items:center;padding:0 10px;border-right:1px solid #d9caca;flex-shrink:0;cursor:pointer;';
+const countryLabel=document.createElement('span');countryLabel.style.cssText='white-space:nowrap;font-size:15px;';
+countryWrap.append(countryLabel,country);phoneWrap.append(countryWrap,phoneInput);
+country.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;';
+function updateCountryLabel(){const c=countries.find(x=>x[0]===country.value)||countries[0];countryLabel.textContent=flag(c[0])+' '+c[1]+' ▾';}
+country.addEventListener('change',updateCountryLabel);updateCountryLabel();
+phoneInput.style.cssText='min-width:0;width:100%;border:0!important;outline:0;background:transparent;padding:12px;box-shadow:none;';
+phoneInput.type='tel';phoneInput.placeholder='Phone number';phoneInput.removeAttribute('pattern');phoneInput.autocomplete='tel-national';
 const phoneNote=document.createElement('p');phoneNote.textContent='Contact number only — not verified by SMS.';phoneInput.after(phoneNote);
 function fullPhone(){return countries.find(c=>c[0]===country.value)[1]+phoneInput.value.replace(/\D/g,'');}
 function val(name){return form.elements[name].value.trim();}
@@ -30,4 +39,4 @@ document.querySelector('#resend-email').addEventListener('click',sendEmailOtp);
 
 document.querySelector('#google-signup').addEventListener('click',async()=>{saveDraft();const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)msg.textContent=error.message;});
 form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
-(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);})();
+(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);updateCountryLabel();})();
