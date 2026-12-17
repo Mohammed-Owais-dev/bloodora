@@ -60,30 +60,28 @@ menu?.addEventListener('click', () => {
     logout.disabled = true;
     logout.textContent = 'Logging out…';
     const loginUrl = new URL(root + 'login.html', window.location.href).href;
-
     try {
-      // Sign out this browser's session through Supabase first.
-      const { error } = await db.auth.signOut({ scope: 'local' });
-      if (error && !/auth session missing/i.test(error.message || '')) {
-        throw error;
-      }
+      await Promise.race([
+        db.auth.signOut({ scope: 'local' }),
+        new Promise(resolve => setTimeout(resolve, 3000))
+      ]);
     } catch (error) {
-      // Even if the session has expired or Supabase cannot revoke it,
-      // remove this project's persisted browser token below.
-      console.warn('Supabase sign-out response:', error?.message || error);
+      console.warn('Local sign-out:', error?.message || error);
+    } finally {
+      // Clear only this Supabase project's persisted authentication data.
+      const project = new URL(SUPABASE_URL).hostname.split('.')[0];
+      const key = 'sb-' + project + '-auth-token';
+      for (const storage of [() => localStorage, () => sessionStorage]) {
+        try {
+          const store = storage();
+          for (let i = store.length - 1; i >= 0; i--) {
+            const name = store.key(i);
+            if (name === key || name?.startsWith(key + '.') || name === key + '-code-verifier') store.removeItem(name);
+          }
+        } catch (error) { console.warn('Auth storage unavailable', error); }
+      }
+      window.location.replace(loginUrl);
     }
-
-    try {
-      // Supabase JS v2 persists the session under this project-specific key.
-      const authKey = 'sb-lpzmbspvagjlggpsijyh-auth-token';
-      localStorage.removeItem(authKey);
-      sessionStorage.removeItem(authKey);
-    } catch (storageError) {
-      console.warn('Could not clear persisted auth storage:', storageError);
-    }
-
-    // Replace the current page so Back does not restore an authenticated view.
-    window.location.replace(loginUrl);
   });
   dropdown.append(logout);
   toggle.onclick = () => {
