@@ -16,7 +16,7 @@ function show({ fit = true } = {}) {
     const card = add($('#list'), 'article', '', 'bank');
     add(card, 'h3', b.name);
     add(card, 'p', `${b.address}, ${b.city}`);
-    const call = add(card, 'a', `Call ${b.phone}`); call.href = `tel:${String(b.phone).replace(/[^\\d+]/g, '')}`;
+    const call = add(card, 'a', `Call ${b.phone}`); call.href = `tel:${String(b.phone).replace(/[^0-9+]/g, '')}`;
     add(card, 'span', ' · ');
     const dir = add(card, 'a', 'Get directions'); dir.href = directions(b.lat, b.lng); dir.target = '_blank'; dir.rel = 'noopener';
     pin(b.lat, b.lng, b.name, '#e11d3f').addTo(verifiedLayer);
