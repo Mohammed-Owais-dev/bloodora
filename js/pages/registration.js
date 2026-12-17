@@ -39,4 +39,4 @@ document.querySelector('#resend-email').addEventListener('click',sendEmailOtp);
 
 document.querySelector('#google-signup').addEventListener('click',async()=>{saveDraft();const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)msg.textContent=error.message;});
 form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
-(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);updateCountryLabel();})();
+(async()=>{restoreDraft();const {data:{session}}=await db.auth.getSession();if(session&&session.user.app_metadata?.provider==='google'){googleUser=true;phoneVerified=!!session.user.phone;show(4);}else show(step);})();
