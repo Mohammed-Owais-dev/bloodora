@@ -8,3 +8,12 @@ async function go(method) {
   location.href = /^[a-z-]+\.html$/.test(next) ? next : '../index.html';
 }
 form.onsubmit = e => { e.preventDefault(); go('signIn'); };
+
+const googleButton = document.querySelector('#google-login');
+googleButton.addEventListener('click', async () => {
+  googleButton.disabled = true;
+  try {
+    const { error } = await db.auth.signInWithOAuth({provider:'google', options:{redirectTo: new URL('google-callback.html', location.href).href}});
+    if (error) throw error;
+  } catch (e) { say(e.message || 'Google sign-in failed.'); googleButton.disabled = false; }
+});
