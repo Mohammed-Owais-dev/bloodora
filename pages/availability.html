@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood availability | BloodLink</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
+<header class="bar"><a class="logo" href="../index.html">BloodLink</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
+<main class="page"><h1>Blood availability</h1>
+<div class="tiles" id="tiles" aria-label="Banks with each blood group available"></div>
+<div class="filters"><label>Blood group<select id="group"><option value="">All groups</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></label>
+<label>Place<input id="place" list="places" placeholder="City, area or bank name" autocomplete="off"></label><datalist id="places"></datalist></div>
+<p id="msg" role="status"></p><div id="list" class="stack"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/services/inventory.js"></script><script src="../js/services/donors.js"></script><script src="../js/services/banks.js"></script><script src="../js/services/requests.js"></script><script src="../js/services/camps.js"></script><script src="../js/utils/validation.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/utils/helpers.js"></script><script src="../js/utils/map.js"></script><script src="../js/utils/bankview.js"></script>
+<script src="../js/pages/availability.js"></script><script src="../js/components/effects.js"></script></body></html>

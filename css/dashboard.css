@@ -1,0 +1,104 @@
+.bank{margin-bottom:1rem;padding:1.25rem;border-radius:20px;background:#fff;box-shadow:0 10px 30px #5a071614;animation:rise .5s both}
+
+/* Blood drops: shape is drawn inside each button, so drops never overlap */
+.groups{gap:1.1rem .75rem;padding:1.25rem 0 .5rem}
+.groups button,.groups button.gives,.groups button[aria-pressed=true]{position:relative;isolation:isolate;aspect-ratio:4/5;rotate:none;background:none;box-shadow:none;animation:none;border-radius:12px}
+.groups button span{rotate:none}
+.groups button::before{content:"";position:absolute;z-index:-1;left:50%;bottom:6%;width:70%;aspect-ratio:1;translate:-50% 0;rotate:45deg;border-radius:0 50% 50% 50%;background:#ffffff1f;transition:background .3s}
+.groups button.gives::before{background:var(--rose)}
+.groups button[aria-pressed=true]{color:#fff;animation:throb 1.6s infinite}
+.groups button[aria-pressed=true]::before{background:var(--red);box-shadow:0 0 0 3px #fff}
+.match>p{margin-bottom:0}
+
+/* Navbar, footer, main */
+.bar{z-index:1100}
+.bar nav{align-items:center}
+.menu{min-height:44px}
+footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-top:3rem}
+footer div{display:grid;gap:.4rem;align-content:start}
+footer h3{font-size:1.1rem}
+footer a{text-decoration:none}
+
+/* Log in and create account */
+.page-login,.page-register{background:linear-gradient(150deg,var(--night),var(--wine) 340px,var(--paper) 340px)}
+.page-login .page,.page-register .page{max-width:760px}
+.page-login .page{max-width:460px}
+.page-login h1,.page-register h1{color:#fff;text-align:center}
+.page-register .card{grid-template-columns:1fr 1fr}
+.page-register .card .check,.page-register .card .btn{grid-column:1/-1}
+.page-login .page>p,.page-register .page>p{text-align:center;font-weight:700}
+
+@media(max-width:1200px){
+  .menu{display:block}
+  .bar nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;max-height:70vh;overflow:auto}
+  .bar nav.open{display:flex}
+  .bar nav a{padding:.75rem 0;border-bottom:1px solid var(--rose)}
+}
+@media(max-width:700px){
+  .bar{top:8px;margin:8px;padding:.65rem 1rem}
+  .hero{margin:0 8px;padding:2rem 1rem 5rem;border-radius:24px}
+  h1{font-size:2.1rem}
+  .search,.page-register .card{grid-template-columns:1fr}
+  .match{padding:1rem}
+  .groups{gap:.75rem .25rem}
+  .wrap{padding:3rem 1.25rem}
+  .donate{margin:0 8px;padding:2.5rem 1.25rem}
+  .page,.finder{padding:1.5rem 1rem}
+  .card{padding:1.25rem}
+  .bank .btn{width:100%}
+  footer{grid-template-columns:1fr;padding:2rem 1.25rem}
+}
+
+/* Bigger blood drops */
+@media (min-width: 851px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+}
+.match { padding: 1.5rem; }
+.groups { gap: 1rem .4rem; }
+.groups button { font-size: 1.35rem; }
+.groups button::before { width: 74%; bottom: 8%; }
+.groups button span { position: relative; top: .5rem; }
+
+
+/* Login and create account: visible title, wider form */
+body.page-login, body.page-register {
+  background: linear-gradient(var(--wine), var(--wine)) top / 100% 420px no-repeat, var(--paper);
+}
+.page-login .page { max-width: 700px; }
+.page-register .page { max-width: 980px; }
+.page-login .page, .page-register .page { width: 100%; }
+.page-login h1, .page-register h1 { font-size: clamp(1.8rem, 4vw, 3rem); color: #fff; }
+.card label { align-content: end; }
+
+/* Home page on mobile */
+@media (max-width: 850px) {
+  .hero { grid-template-columns: minmax(0, 1fr); margin: 0 8px; padding: 2rem 1rem 4rem; }
+  .hero > div { min-width: 0; }
+  .hero h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .search { grid-template-columns: minmax(0, 1fr); }
+  .match { padding: 1rem; }
+  .match h2 { font-size: 1.5rem; }
+  .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .2rem; }
+  .groups button { padding: 0; font-size: 1rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .wrap { padding: 2.5rem 1rem; }
+}
+/* Realistic, taller blood drops */
+.groups button,
+.groups button.gives,
+.groups button[aria-pressed=true] {
+  aspect-ratio: 5 / 7;
+  padding: 1.6rem 0 0;
+}
+.groups button::before,
+.groups button.gives::before,
+.groups button[aria-pressed=true]::before {
+  left: 0; top: 0; bottom: 0; width: 100%;
+  aspect-ratio: auto; translate: none; rotate: none;
+  border-radius: 0; box-shadow: none;
+  background: var(--drop) center / contain no-repeat;
+}
+.groups button { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M50 3C42 30 6 62 6 94a44 44 0 0 0 88 0C94 62 58 30 50 3Z' fill='white' fill-opacity='.15'/%3E%3Cpath d='M22 92c0 16 9 27 21 31' fill='none' stroke='white' stroke-opacity='.45' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.groups button.gives { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M50 3C42 30 6 62 6 94a44 44 0 0 0 88 0C94 62 58 30 50 3Z' fill='%23ffd3da'/%3E%3Cpath d='M22 92c0 16 9 27 21 31' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.groups button[aria-pressed=true] { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M50 3C42 30 6 62 6 94a44 44 0 0 0 88 0C94 62 58 30 50 3Z' fill='%23d90429' stroke='white' stroke-width='3'/%3E%3Cpath d='M22 92c0 16 9 27 21 31' fill='none' stroke='white' stroke-opacity='.7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.groups button span { top: 0; }

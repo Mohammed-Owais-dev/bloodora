@@ -1,0 +1,8 @@
+.search{display:grid;grid-template-columns:1fr 1.5fr;gap:.75rem;margin-top:2rem;max-width:34rem}
+.search .btn{grid-column:1/-1}
+label{display:grid;gap:.3rem;font-weight:700}
+input,select{width:100%;min-height:50px;padding:0 .9rem;border:2px solid #f3c6cd;border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus{border-color:var(--red)}
+.notice{margin:0;padding:.8rem 1rem;border-radius:14px;background:#e8f7ee;color:#14532d;font-weight:700}
+.notice[hidden],[hidden]{display:none!important}
+#donor{scroll-margin-top:120px}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in | BloodLink</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
+<header class="bar"><a class="logo" href="../index.html">BloodLink</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
+<main class="page"><h1>Log in</h1><form class="card"><label>Email<input name="email" type="email" required ></label><label>Password<input name="password" type="password" required minlength="8"></label><button class="btn">Log in</button></form><p>New to BloodLink? <a href="register.html">Create an account</a></p><p id="msg" role="status"></p><div id="list"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/services/inventory.js"></script><script src="../js/services/donors.js"></script><script src="../js/services/banks.js"></script><script src="../js/services/requests.js"></script><script src="../js/services/camps.js"></script><script src="../js/utils/validation.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/utils/helpers.js"></script>
+<script src="../js/pages/login.js"></script><script src="../js/components/effects.js"></script></body></html>
