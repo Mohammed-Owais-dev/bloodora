@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /pages/login.html
+Disallow: /pages/register.html
+Disallow: /pages/account.html
+Disallow: /pages/supplier-dashboard.html
+
+Sitemap: https://blood-ora.vercel.app/sitemap.xml
