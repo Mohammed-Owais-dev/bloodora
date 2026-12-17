@@ -14,8 +14,12 @@ const countries=[['IN','+91','India'],['US','+1','United States'],['GB','+44','U
 const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
 const country=document.createElement('select');country.name='phone_country';country.setAttribute('aria-label','Phone country code');
 for(const [iso,code,name] of countries){const o=document.createElement('option');o.value=iso;o.textContent=flag(iso)+' '+code+' '+name;country.append(o);}
-const phoneRow=document.createElement('div');phoneRow.style.cssText='display:flex;align-items:stretch;gap:8px;width:100%;';country.style.cssText='width:auto;max-width:48%;flex:0 0 auto;';phoneInput.before(phoneRow);phoneRow.append(country,phoneInput);phoneInput.style.cssText+=';flex:1 1 0;min-width:0;width:0;';function refreshCountryLabels(){for(const o of country.options){const c=countries.find(x=>x[0]===o.value);o.textContent=flag(c[0])+' '+c[1]+(o.selected?'':' '+c[2]);}}country.addEventListener('change',refreshCountryLabels);refreshCountryLabels();phoneInput.type='tel';phoneInput.placeholder='Phone number';phoneInput.removeAttribute('pattern');phoneInput.autocomplete='tel-national';
-const phoneNote=document.createElement('p');phoneNote.textContent='Contact number only — not verified by SMS.';phoneInput.after(phoneNote);
+document.querySelector('#phone-control').prepend(country);
+country.setAttribute('autocomplete','off');
+country.className='country-code';
+function refreshCountryLabels(){for(const o of country.options){const c=countries.find(x=>x[0]===o.value);o.textContent=flag(c[0])+' '+c[1]+(o.selected?'':' '+c[2]);}}
+country.addEventListener('change',refreshCountryLabels);refreshCountryLabels();
+phoneInput.type='tel';phoneInput.placeholder='Enter phone number';phoneInput.removeAttribute('pattern');phoneInput.autocomplete='tel-national';
 function fullPhone(){return countries.find(c=>c[0]===country.value)[1]+phoneInput.value.replace(/\D/g,'');}
 function val(name){return form.elements[name].value.trim();}
 function validStep(){const current=steps.find(s=>Number(s.dataset.step)===step);for(const el of current.querySelectorAll('input,select')){if(el.type==='checkbox'&&!el.checked){el.reportValidity();return false;}if(!el.checkValidity()){el.reportValidity();return false;}}if(step===8&&!googleUser&&val('password')!==val('confirm_password')){msg.textContent='Passwords do not match.';return false;}if(step===6){const dob=new Date(val('dob')+'T00:00:00');if(!val('dob')||Number.isNaN(dob.getTime())||dob>new Date()){msg.textContent='Enter a valid date of birth.';return false;}}return true;}
