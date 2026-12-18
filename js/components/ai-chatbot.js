@@ -36,7 +36,7 @@
   const maximize = root.querySelector('.boa-maximize');
   const fullPage = new URLSearchParams(window.location.search).get('full') === '1';
   if (fullPage) { root.classList.add('boa-full-page'); panel.classList.add('boa-open'); panel.setAttribute('aria-hidden', 'false'); launcher.classList.add('boa-hidden'); }
-  maximize.addEventListener('click', () => { window.location.href = (window.location.pathname.includes('/pages/') ? 'ai-chat.html' : 'pages/ai-chat.html'); });
+  maximize.addEventListener('click', () => { window.location.href = (window.location.pathname.includes('/pages/') ? 'ai-chat.html?full=1' : 'pages/ai-chat.html?full=1'); });
   const form = root.querySelector('.boa-form');
   const input = root.querySelector('#boa-input');
   const messages = root.querySelector('.boa-messages');
