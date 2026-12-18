@@ -55,14 +55,31 @@
   close.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
   minimize.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
 
+  function normalizeMarkdown(markdown) {
+    return String(markdown ?? '')
+      .replace(/&#x0*a;|&#10;|&#13;/gi, '\n')
+      .replace(/&#x0*d;/gi, '')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/\\([*_#\x60])/g, '$1')
+      .replace(/^\s*\*{3,}(?=\S)/gm, '**')
+      .replace(/(?<=\S)\*{3,}\s*$/gm, '**')
+      .replace(/\r\n?/g, '\n');
+  }
+
   function appendInlineMarkdown(parent, text) {
-    const pattern = /(\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*]+\\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+    const pattern = /(\*\*[^*]+?\*\*|__[^_]+?__|(?<!\*)\*[^*\n]+?\*(?!\*)|(?<!_)_[^_\n]+?_(?!_)|\x60[^\x60\n]+\x60)/g;
     let last = 0;
     for (const match of text.matchAll(pattern)) {
       parent.append(document.createTextNode(text.slice(last, match.index)));
       const token = match[0];
-      const content = token.slice(token.startsWith('**') || token.startsWith('__') ? 2 : 1, -(token.startsWith('**') || token.startsWith('__') ? 2 : 1));
-      const element = document.createElement(token.startsWith('**') || token.startsWith('__') ? 'strong' : token.startsWith('`') ? 'code' : 'em');
+      const isBold = token.startsWith('**') || token.startsWith('__');
+      const isCode = token.startsWith('\x60');
+      const markerLength = isBold ? 2 : 1;
+      const content = token.slice(markerLength, -markerLength);
+      const element = document.createElement(isBold ? 'strong' : isCode ? 'code' : 'em');
       element.textContent = content;
       parent.append(element);
       last = match.index + token.length;
@@ -71,24 +88,60 @@
   }
 
   function renderMarkdown(container, markdown) {
-    const cleaned = String(markdown)
-      .replace(/&#x0*a;|&#10;|&#13;/gi, '\n')
-      .replace(/&#x0*d;/gi, '')
-      .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
-      .replace(/\\([*_#])/g, '$1')
-      .replace(/\\\*{2,}/g, '**').replace(/\*{3,}/g, '**');
-    const lines = cleaned.replace(/\r\n?/g, '\n').split('\n');
-    let paragraph = [], list = null;
-    const flush = () => { if (!paragraph.length) return; const p=document.createElement('p'); appendInlineMarkdown(p,paragraph.join(' ')); container.append(p); paragraph=[]; };
-    const closeList = () => { if(list){container.append(list);list=null;} };
+    const lines = normalizeMarkdown(markdown).split('\n');
+    let paragraph = [];
+    let list = null;
+
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      const p = document.createElement('p');
+      appendInlineMarkdown(p, paragraph.join(' '));
+      container.append(p);
+      paragraph = [];
+    };
+
+    const closeList = () => {
+      if (!list) return;
+      container.append(list);
+      list = null;
+    };
+
     for (const line of lines) {
-      const t=line.trim(); if(!t){flush();closeList();continue;}
-      const h=t.match(/^(#{1,3})\s+(.+)$/), bullet=t.match(/^[-*+]\s+(.+)$/), numbered=t.match(/^\d+[.)]\s+(.+)$/);
-      if(h){flush();closeList();const el=document.createElement(h[1].length===1?'h3':'h4');appendInlineMarkdown(el,h[2]);container.append(el);}
-      else if(bullet||numbered){flush();const tag=bullet?'ul':'ol';if(!list||list.tagName.toLowerCase()!==tag){closeList();list=document.createElement(tag);}const li=document.createElement('li');appendInlineMarkdown(li,(bullet||numbered)[1]);list.append(li);}
-      else {closeList();paragraph.push(t);}
+      const value = line.trim();
+      if (!value) {
+        flushParagraph();
+        closeList();
+        continue;
+      }
+
+      const heading = value.match(/^(#{1,3})\s+(.+)$/);
+      const bullet = value.match(/^[-*+]\s+(.+)$/);
+      const numbered = value.match(/^\d+[.)]\s+(.+)$/);
+
+      if (heading) {
+        flushParagraph();
+        closeList();
+        const element = document.createElement(heading[1].length === 1 ? 'h3' : 'h4');
+        appendInlineMarkdown(element, heading[2]);
+        container.append(element);
+      } else if (bullet || numbered) {
+        flushParagraph();
+        const tag = bullet ? 'ul' : 'ol';
+        if (!list || list.tagName.toLowerCase() !== tag) {
+          closeList();
+          list = document.createElement(tag);
+        }
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, (bullet || numbered)[1]);
+        list.append(li);
+      } else {
+        closeList();
+        paragraph.push(value);
+      }
     }
-    flush();closeList();
+
+    flushParagraph();
+    closeList();
   }
   function addMessage(text, type) {
     const item = document.createElement('div');
