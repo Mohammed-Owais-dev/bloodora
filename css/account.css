@@ -1,0 +1,30 @@
+/* Account page */
+.account-page{width:min(920px,100%);max-width:920px;padding-top:3.2rem;padding-bottom:4rem}
+.account-heading{margin:0 0 1.7rem}
+.account-eyebrow{display:inline-block;margin-bottom:.65rem;color:#b11b39;font-size:.72rem;font-weight:800;letter-spacing:.15em}
+.account-heading h1{margin:0 0 .55rem;color:var(--night);font-size:clamp(2rem,5vw,3.25rem)}
+.account-heading p{max-width:590px;margin:0;color:#80666c;font-size:.98rem}
+.account-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid #f2dfe3}
+.account-form>label{min-width:0;gap:.45rem;color:#48212b;font-size:.88rem;font-weight:800}
+.account-form input:not([type=checkbox]),.account-form select{min-width:0;min-height:48px;border:1px solid #ead0d6;border-radius:12px;background:#fff;color:var(--ink);font-size:.94rem;transition:border-color .2s,box-shadow .2s}
+.account-form input:not([type=checkbox]):focus,.account-form select:focus{border-color:var(--red);box-shadow:0 0 0 3px #e11d3f12;outline:0}
+.account-form .check{grid-column:1/-1;display:flex;align-items:flex-start;gap:.7rem;padding:.85rem 1rem;border:1px solid #f1e1e5;border-radius:13px;background:#fffafb;color:#59343d;font-size:.88rem;font-weight:700;line-height:1.5}
+.account-form .check input{flex:none;width:18px;min-height:18px;margin:.12rem 0 0;accent-color:var(--red)}
+.account-form #donor-status,.account-form #donor-location-row,.account-form>button,.account-form>.notice{grid-column:1/-1}
+.account-form #donor-location-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1rem;border:1px solid #f0d5db;border-radius:16px;background:#fff8f9}
+.account-form #donor-location-row>label{min-width:0;gap:.4rem;font-size:.86rem}
+.account-form #donor-location-row #manual-location-label{grid-column:1/-1}
+.account-form #donor-location-row .btn{justify-self:start;min-height:44px;font-size:.88rem}
+.account-form #donor-location-status{grid-column:1/-1;margin:0;color:#80666c;font-size:.82rem}
+.account-form #donor-status{margin:0;padding:.85rem 1rem;border:1px solid #f1d4da;border-radius:13px;background:#fff3f5;color:#8f1731;font-size:.88rem;font-weight:700}
+.account-form>button.btn{width:100%;margin-top:.2rem}
+#msg{min-height:1.5rem;margin:.8rem .2rem 0;color:#6b3944;font-weight:700}
+@media(max-width:640px){
+ .account-page{padding:2rem 1rem 3rem}
+ .account-heading{margin-bottom:1.2rem}
+ .account-form{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem}
+ .account-form #donor-location-row{grid-template-columns:minmax(0,1fr)}
+ .account-form #donor-location-row #manual-location-label{grid-column:auto}
+ .account-form #donor-location-row .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.account-form input,.account-form select{transition:none}}
