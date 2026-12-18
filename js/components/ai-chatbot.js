@@ -14,7 +14,7 @@
     <section class="boa-panel" aria-label="BloodOra AI chat" aria-hidden="true">
       <header class="boa-header">
         <div class="boa-brand"><span class="boa-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span><span><strong>BloodOra AI</strong></span></div>
-        <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-minimize" aria-label="Minimize chat">−</button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
+        <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
       </header>
       <div class="boa-messages" role="log" aria-live="polite">
         <section class="boa-welcome">
@@ -42,7 +42,6 @@
   const panel = root.querySelector('.boa-panel');
   const launcher = root.querySelector('.boa-launcher');
   const close = root.querySelector('.boa-close');
-  const minimize = root.querySelector('.boa-minimize');
   const maximize = root.querySelector('.boa-maximize');
   const fullPage = new URLSearchParams(window.location.search).get('full') === '1';
   if (fullPage) { root.classList.add('boa-full-page'); panel.classList.add('boa-open'); panel.setAttribute('aria-hidden', 'false'); launcher.classList.add('boa-hidden'); }
@@ -68,7 +67,6 @@
   }
   launcher.addEventListener('click', () => setOpen(true));
   close.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
-  minimize.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
 
   function renderMarkdown(container, markdown) {
     const source = String(markdown ?? '').replace(/&#x0*a;|&#10;|&#13;/gi, '\n').replace(/&#x0*d;/gi, '').replace(/\\([*_#`~|])/g, '$1');
