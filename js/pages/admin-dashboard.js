@@ -9,13 +9,13 @@
     const {data:profile,error:pe} = await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
     if(pe || profile?.role !== 'admin'){ message('Admin access required.'); return; }
     root.hidden = false;
-    let active = 'Requests', data = {};
+    let active = 'Requests', data = {}, editingBankId = null;
     const el = (tag,txt,cls) => { const n=document.createElement(tag); if(txt!=null)n.textContent=txt; if(cls)n.className=cls; return n; };
     async function load(){
       message('Loading dashboard…');
       const queries = {
         Requests: db.from('requests').select('id,blood_group,units,hospital,status,created_at').order('created_at',{ascending:false}).limit(500),
-        Banks: db.from('blood_banks').select('id,name,city,verified').limit(500),
+        Banks: db.from('blood_banks').select('id,name,city,address,phone,lat,lng,verified').order('name').limit(500),
         Donors: db.from('donors').select('blood_group,city,available').limit(500),
         Inventory: db.from('inventory').select('bank_id,blood_group,available,updated_at').limit(1000),
         Camps: db.from('camps').select('id,title,organizer,venue,city,camp_date,lat,lng').order('camp_date',{ascending:false}).limit(500)
@@ -50,8 +50,8 @@
       }
       const panel=document.querySelector('#admin-records');panel.replaceChildren(el('h2',active));
       if(active==='Banks'){
+        const editingBank=data.Banks.find(bank=>bank.id===editingBankId)||null;
         const form=el('form',null,'admin-bank-form');
-        form.innerHTML='';
         const fields=[
           ['name','Blood bank name','text','e.g. Government Blood Bank'],
           ['city','City','text','e.g. Machilipatnam'],
@@ -61,19 +61,16 @@
           ['lng','Longitude','number','e.g. 81.1389']
         ];
         const mapWrap=el('div',null,'admin-bank-map-wrap');
-        const mapHeading=el('strong','Choose the bank location on the map','admin-bank-map-title');
-        const mapHelp=el('p','Click anywhere on the map to place the pin, or drag the pin to adjust it.','admin-bank-help');
+        mapWrap.append(el('strong',editingBank?'Update bank location':'Choose the bank location on the map','admin-bank-map-title'));
+        mapWrap.append(el('p','Search for the address, click the map or drag the pin to set the location.','admin-bank-help'));
         const searchWrap=el('div',null,'admin-bank-map-search');
         const placeSearch=el('input');placeSearch.type='search';placeSearch.placeholder='Search city, area or address…';placeSearch.setAttribute('aria-label','Search map location');
         const searchButton=el('button','Search','admin-action');searchButton.type='button';
         const searchResults=el('div',null,'admin-bank-search-results');searchResults.setAttribute('aria-live','polite');
         searchWrap.append(placeSearch,searchButton);
-        const mapCanvas=el('div',null,'admin-bank-map');
-        mapCanvas.id='admin-bank-location-map';
-        const mapActions=el('div',null,'admin-bank-map-actions');
+        const mapCanvas=el('div',null,'admin-bank-map');mapCanvas.id='admin-bank-location-map';
         const locate=el('button','Use my current location','admin-action');locate.type='button';
-        mapActions.append(locate);
-        mapWrap.append(mapHeading,mapHelp,searchWrap,searchResults,mapCanvas,mapActions);
+        mapWrap.append(searchWrap,searchResults,mapCanvas,locate);
         form.append(mapWrap);
         const inputs={};
         for(const [name,labelText,type,placeholder] of fields){
@@ -81,120 +78,93 @@
           const wrap=el('label',null,coordinate?'admin-bank-field admin-bank-coordinate-field':'admin-bank-field');
           wrap.append(el('span',coordinate?(name==='lat'?'Latitude':'Longitude'):labelText));
           const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
-          if(name==='phone'){input.maxLength=20;}
+          if(name==='phone')input.maxLength=20;
           if(name==='lat'){input.step='any';input.min='-90';input.max='90';input.inputMode='decimal';}
           if(name==='lng'){input.step='any';input.min='-180';input.max='180';input.inputMode='decimal';}
+          if(editingBank)input.value=editingBank[name]??'';
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
-        const groupSection=el('fieldset',null,'admin-bank-groups-fieldset');
-        const groupLegend=el('legend','Blood groups available at this bank');
-        const groupHelp=el('p','Select every blood group this bank currently has in stock.','admin-bank-help');
-        const groupOptions=el('div',null,'admin-bank-group-options');
-        const selectedGroups=[];
-        for(const group of ['A+','A-','B+','B-','AB+','AB-','O+','O-']){
-          const label=el('label',null,'admin-bank-group-option');
-          const checkbox=el('input');checkbox.type='checkbox';checkbox.name='blood_groups';checkbox.value=group;
-          const text=el('span',group);
-          label.append(checkbox,text);groupOptions.append(label);selectedGroups.push(checkbox);
+        form.append(el('p','Blood group and stock information can be added separately later. You do not need to enter any blood groups to register a bank.','admin-bank-help'));
+        const submit=el('button',editingBank?'Save bank changes':'Add blood bank','admin-action');submit.type='submit';
+        form.append(submit);
+        if(editingBank){
+          const cancel=el('button','Cancel editing','admin-action');cancel.type='button';
+          cancel.classList.add('admin-bank-cancel');
+          cancel.onclick=()=>{editingBankId=null;render();message('Edit cancelled.');};
+          form.append(cancel);
         }
-        groupSection.append(groupLegend,groupHelp,groupOptions);
-        form.append(groupSection);
-        const note=el('p','Click the map or drag the pin to fill these coordinates, or enter latitude and longitude here to move the pin precisely.','admin-bank-help');
-        const submit=el('button','Add blood bank','admin-action');submit.type='submit';
-        form.append(note,submit);
         form.addEventListener('submit',async event=>{
           event.preventDefault();
           if(!form.reportValidity())return;
           const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
           const lat=Number(values.lat),lng=Number(values.lng);
-          if(!values.lat||!values.lng||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Please click the map to choose the blood bank location.');return;}
-          const bloodGroups=selectedGroups.filter(input=>input.checked).map(input=>input.value);
-          if(!bloodGroups.length){message('Select at least one blood group available at this bank.');return;}
-          submit.disabled=true;message('Adding blood bank…');
+          if(!values.lat||!values.lng||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){
+            message('Please choose a valid bank location on the map.');return;
+          }
+          const payload={name:values.name,city:values.city,address:values.address,phone:values.phone,lat,lng};
+          submit.disabled=true;message(editingBank?'Saving bank changes…':'Adding blood bank…');
           try{
-            const result=await db.from('blood_banks').insert({
-              name:values.name,city:values.city,address:values.address,phone:values.phone,
-              lat,lng,verified:false
-            }).select('id').single();
-            if(result.error){message('Could not add blood bank: '+result.error.message);return;}
-            const stockResult=await db.from('inventory').upsert(
-              bloodGroups.map(blood_group=>({bank_id:result.data.id,blood_group,available:true})),
-              {onConflict:'bank_id,blood_group'}
-            );
-            form.reset();
+            const result=editingBank
+              ? await db.from('blood_banks').update(payload).eq('id',editingBank.id).select('id').single()
+              : await db.from('blood_banks').insert({...payload,verified:false}).select('id').single();
+            if(result.error){message('Could not save blood bank: '+result.error.message);return;}
+            editingBankId=null;
             await load();
             active='Banks';render();
-            if(stockResult.error){
-              message('Blood bank added, but its blood groups could not be saved: '+stockResult.error.message);
-            }else{
-              message('Blood bank added with '+bloodGroups.join(', ')+' marked available. Verify it from the Banks list to make it public.');
-            }
-          }catch(error){message('Could not add blood bank: '+error.message);}
+            message(editingBank?'Blood bank details updated successfully.':'Blood bank added successfully. It is pending admin verification.');
+          }catch(error){message('Could not save blood bank: '+error.message);}
           finally{submit.disabled=false;}
         });
         panel.append(form);
+        panel.append(el('h3',editingBank?'Other registered banks':'Registered blood banks','admin-camp-list-heading'));
+        if(!data.Banks.length){panel.append(el('p','No blood banks have been added yet.'));return;}
         if(window.L){
-          const locationMap=L.map(mapCanvas).setView([20.5937,78.9629],5);
+          const locationMap=L.map(mapCanvas).setView(
+            editingBank?[editingBank.lat,editingBank.lng]:[20.5937,78.9629],
+            editingBank?15:5
+          );
           L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(locationMap);
           let selectedMarker=null;
-          const setPoint=(latlng)=>{
-            inputs.lat.value=latlng.lat.toFixed(7);
-            inputs.lng.value=latlng.lng.toFixed(7);
-            if(!selectedMarker) selectedMarker=L.marker(latlng,{draggable:true}).addTo(locationMap);
-            else selectedMarker.setLatLng(latlng);
-            selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
-          };
-          const updateMapFromCoordinates=()=>{
-            const lat=Number(inputs.lat.value),lng=Number(inputs.lng.value);
-            if(!inputs.lat.value.trim()||!inputs.lng.value.trim()||!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
-            const point=L.latLng(lat,lng);
+          const setPoint=point=>{
+            inputs.lat.value=point.lat.toFixed(7);inputs.lng.value=point.lng.toFixed(7);
             if(!selectedMarker)selectedMarker=L.marker(point,{draggable:true}).addTo(locationMap);
             else selectedMarker.setLatLng(point);
             selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
-            locationMap.setView(point,16);
           };
-          inputs.lat.addEventListener('change',updateMapFromCoordinates);
-          inputs.lng.addEventListener('change',updateMapFromCoordinates);
-          inputs.lat.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();updateMapFromCoordinates();}});
-          inputs.lng.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();updateMapFromCoordinates();}});
+          if(editingBank)setPoint(L.latLng(editingBank.lat,editingBank.lng));
+          const syncCoordinates=()=>{
+            const lat=Number(inputs.lat.value),lng=Number(inputs.lng.value);
+            if(!inputs.lat.value.trim()||!inputs.lng.value.trim()||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180)return;
+            const point=L.latLng(lat,lng);locationMap.setView(point,16);setPoint(point);
+          };
+          inputs.lat.addEventListener('change',syncCoordinates);inputs.lng.addEventListener('change',syncCoordinates);
           locationMap.on('click',event=>setPoint(event.latlng));
           const searchPlaces=async()=>{
-            const query=placeSearch.value.trim();
-            if(!query){searchResults.textContent='Enter a city, area or address to search.';return;}
+            const query=placeSearch.value.trim();if(!query){searchResults.textContent='Enter a city, area or address to search.';return;}
             searchButton.disabled=true;searchResults.textContent='Searching places…';
             try{
-              const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q='+encodeURIComponent(query);
-              const response=await fetch(url,{headers:{'Accept':'application/json'}});
+              const response=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q='+encodeURIComponent(query),{headers:{Accept:'application/json'}});
               if(!response.ok)throw new Error('Place search is temporarily unavailable.');
               const places=await response.json();searchResults.replaceChildren();
-              if(!places.length){searchResults.textContent='No matching places found. Try a nearby city or a more specific name.';return;}
+              if(!places.length){searchResults.textContent='No matching places found.';return;}
               for(const place of places){
                 const option=el('button',place.display_name,'admin-bank-search-result');option.type='button';
-                option.addEventListener('click',()=>{
-                  const point=L.latLng(Number(place.lat),Number(place.lon));
-                  locationMap.setView(point,16);setPoint(point);searchResults.replaceChildren();
-                  searchResults.textContent='Location selected. Click the map or drag the pin to fine-tune it.';
-                });
+                option.onclick=()=>{const point=L.latLng(Number(place.lat),Number(place.lon));locationMap.setView(point,16);setPoint(point);searchResults.textContent='Location selected. Drag the pin to adjust it.';};
                 searchResults.append(option);
               }
             }catch(error){searchResults.textContent=error.message||'Could not search for that place.';}
             finally{searchButton.disabled=false;}
           };
-          searchButton.addEventListener('click',searchPlaces);
+          searchButton.onclick=searchPlaces;
           placeSearch.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();searchPlaces();}});
-          locate.addEventListener('click',()=>{
+          locate.onclick=()=>{
             if(!navigator.geolocation){message('Location is not supported by this browser.');return;}
             message('Getting your current location…');
-            navigator.geolocation.getCurrentPosition(({coords})=>{
-              const point=L.latLng(coords.latitude,coords.longitude);
-              locationMap.setView(point,16);setPoint(point);message('Current location selected. Adjust the pin if needed.');
-            },()=>message('Could not get your location. Allow location access in your browser.'),{enableHighAccuracy:true,timeout:12000});
-          });
+            navigator.geolocation.getCurrentPosition(({coords})=>{const point=L.latLng(coords.latitude,coords.longitude);locationMap.setView(point,16);setPoint(point);message('Current location selected. Adjust the pin if needed.');},()=>message('Could not get your location. Allow location access in your browser.'),{enableHighAccuracy:true,timeout:12000});
+          };
           setTimeout(()=>locationMap.invalidateSize(),100);
-        }else{
-          mapCanvas.textContent='Map could not load. Please refresh the page.';
-          locate.disabled=true;
-        }
+        }else{mapCanvas.textContent='Map could not load. Enter coordinates manually.';locate.disabled=true;}
+        return;
       }
       if(active==='Camps'){
         const form=el('form',null,'admin-camp-form');
@@ -329,20 +299,8 @@
             action('Reject',()=>confirm('Reject this request?')&&act(db.from('requests').update({status:'rejected'}).eq('id',r.id).eq('status','pending')));
           }
         } else if(active==='Banks'){
-          info.append(el('strong',r.name),el('p',r.city+' · '+(r.verified?'Verified':'Pending')));
-          const bankStock=data.Inventory.filter(item=>item.bank_id===r.id);
-          const groupLine=el('div',null,'admin-bank-blood-groups');
-          groupLine.append(el('span','Blood groups:','admin-bank-groups-label'));
-          if(!bankStock.length){
-            groupLine.append(el('span','No blood groups added yet','admin-bank-no-groups'));
-          }else{
-            for(const item of bankStock){
-              const chip=el('span',item.blood_group+' · '+(item.available?'Available':'Unavailable'),'admin-bank-group-chip');
-              chip.classList.add(item.available?'is-available':'is-unavailable');
-              groupLine.append(chip);
-            }
-          }
-          info.append(groupLine);
+          info.append(el('strong',r.name),el('p',r.city+' · '+(r.verified?'Verified':'Pending verification')),el('p',r.address),el('p',r.phone));
+          action('Edit details',()=>{editingBankId=r.id;render();message('Editing '+r.name+'.');});
           action(r.verified?'Unverify':'Verify',()=>confirm('Change bank verification?')&&act(db.from('blood_banks').update({verified:!r.verified}).eq('id',r.id)));
         } else if(active==='Donors'){
           info.append(el('strong',r.blood_group+' · '+r.city),el('p',r.available?'Available':'Unavailable'));
