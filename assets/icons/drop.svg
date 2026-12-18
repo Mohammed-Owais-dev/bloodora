@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#e11d3f" d="M16 2C12 9 6 15 6 21a10 10 0 0020 0c0-6-6-12-10-19z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="drop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4242"/>
+      <stop offset="40%" stop-color="#ff0000"/>
+      <stop offset="75%" stop-color="#c00012"/>
+      <stop offset="100%" stop-color="#ff1426"/>
+    </linearGradient>
+    <radialGradient id="shade" cx="75%" cy="65%" r="65%">
+      <stop offset="0%" stop-color="#79000b" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#79000b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#ffaaaa" stop-opacity=".2"/>
+    </linearGradient>
+    <path id="shape" d="M256 24
+      C242 91 198 144 155 205
+      C119 256 96 301 96 354
+      C96 430 167 482 256 482
+      C345 482 416 430 416 354
+      C416 301 393 256 357 205
+      C314 144 270 91 256 24Z"/>
+  </defs>
+
+  <rect width="512" height="512" fill="#000"/>
+  <use href="#shape" fill="url(#drop)"/>
+  <use href="#shape" fill="url(#shade)"/>
+
+  <path d="M256 62
+    C239 133 188 191 157 251
+    C134 295 126 336 139 367
+    C116 335 123 286 149 240
+    C181 182 232 125 256 62Z"
+    fill="#ff6666" opacity=".65"/>
+
+  <path d="M202 182
+    C209 176 209 184 205 195
+    C181 255 148 310 150 358
+    C128 319 146 265 175 220
+    C187 201 197 187 202 182Z"
+    fill="url(#shine)"/>
+
+  <path d="M121 393
+    C151 450 212 470 271 464
+    C337 458 382 423 401 381
+    C390 438 329 475 256 475
+    C194 475 141 447 121 393Z"
+    fill="#ff2634" opacity=".7"/>
+</svg>
