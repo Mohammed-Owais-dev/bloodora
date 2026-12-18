@@ -1,7 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notifications | Bloodora</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
-<header class="bar"><a class="logo" href="../index.html">Bloodora</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
-<main class="page"><h1>Notifications</h1><p id="msg" role="status"></p><div id="list" class="stack" aria-live="polite"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/utils/helpers.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/pages/notifications.js"></script><script src="../js/components/effects.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notifications | Bloodora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/notifications.css">
+  <link rel="icon" href="../assets/icons/drop.svg">
+</head>
+<body>
+  <header class="bar"><a class="logo" href="../index.html">Bloodora</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
+  <main class="notifications-page">
+    <section class="notifications-heading">
+      <div><span class="eyebrow">YOUR BLOODORA UPDATES</span><h1>Notifications</h1><p>Stay updated when someone nearby needs your blood group.</p></div>
+      <div class="notification-count"><span class="count-icon">♡</span><div><strong id="total-count">—</strong><small>Total updates</small></div></div>
+    </section>
+    <section class="notification-panel" aria-label="Your notifications">
+      <div class="notification-toolbar"><div><h2>Recent activity</h2><p id="msg" role="status" aria-live="polite">Loading your updates…</p></div>
+        <div class="notification-filters" role="group" aria-label="Filter notifications"><button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter-btn" data-filter="unread" aria-pressed="false">Unread <span id="unread-count">0</span></button></div>
+      </div>
+      <div id="list" class="notification-list" aria-live="polite"></div>
+    </section>
+    <p class="notification-footnote">You’ll see new updates here as they arrive.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/utils/helpers.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/pages/notifications.js"></script><script src="../js/components/effects.js"></script>
+</body>
+</html>
