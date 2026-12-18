@@ -55,10 +55,68 @@
   close.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
   minimize.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
 
+  function appendInlineMarkdown(parent, text) {
+    const pattern = /(\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*]+\\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+    let last = 0;
+    for (const match of text.matchAll(pattern)) {
+      parent.append(document.createTextNode(text.slice(last, match.index)));
+      const token = match[0];
+      const content = token.slice(token.startsWith('**') || token.startsWith('__') ? 2 : 1, -(token.startsWith('**') || token.startsWith('__') ? 2 : 1));
+      const element = document.createElement(token.startsWith('**') || token.startsWith('__') ? 'strong' : token.startsWith('`') ? 'code' : 'em');
+      element.textContent = content;
+      parent.append(element);
+      last = match.index + token.length;
+    }
+    parent.append(document.createTextNode(text.slice(last)));
+  }
+
+  function renderMarkdown(container, markdown) {
+    const lines = String(markdown).replace(/\\r\\n?/g, '\\n').split('\\n');
+    let paragraph = [];
+    let list = null;
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      const p = document.createElement('p');
+      appendInlineMarkdown(p, paragraph.join(' '));
+      container.append(p);
+      paragraph = [];
+    };
+    const closeList = () => {
+      if (list) { container.append(list); list = null; }
+    };
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) { flushParagraph(); closeList(); continue; }
+      const heading = trimmed.match(/^(#{1,3})\\s+(.+)$/);
+      const bullet = trimmed.match(/^[-*+]\\s+(.+)$/);
+      const numbered = trimmed.match(/^\\d+[.)]\\s+(.+)$/);
+      if (heading) {
+        flushParagraph(); closeList();
+        const h = document.createElement('h' + Math.min(heading[1].length + 2, 4));
+        appendInlineMarkdown(h, heading[2]);
+        container.append(h);
+      } else if (bullet || numbered) {
+        flushParagraph();
+        const kind = bullet ? 'ul' : 'ol';
+        if (!list || list.tagName.toLowerCase() !== kind) { closeList(); list = document.createElement(kind); }
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, (bullet || numbered)[1]);
+        list.append(li);
+      } else {
+        closeList();
+        paragraph.push(trimmed);
+      }
+    }
+    flushParagraph();
+    closeList();
+  }
+
   function addMessage(text, type) {
     const item = document.createElement('div');
     item.className = 'boa-message ' + (type === 'user' ? 'boa-user' : 'boa-bot');
-    item.textContent = text;
+    if (type === 'bot') renderMarkdown(item, text);
+    else item.textContent = text;
     messages.append(item);
     messages.scrollTop = messages.scrollHeight;
     return item;
