@@ -127,3 +127,105 @@
 .admin-bank-group-option:has(input:checked){background:#e7f8ee;border-color:#73c995;color:#176b3a}
 .admin-bank-group-option input{accent-color:var(--red);width:16px;height:16px}
 @media(max-width:600px){.admin-bank-groups-fieldset{grid-column:1}}
+
+
+/* Polished blood-group picker in the Add Bank form */
+.admin-bank-groups-fieldset{
+  grid-column:1/-1;
+  min-width:0;
+  margin:.25rem 0;
+  padding:1.15rem;
+  border:1px solid #f0c4cc;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fff7f8 100%);
+  box-shadow:0 8px 22px #5a07160a;
+}
+.admin-bank-groups-fieldset legend{
+  padding:0 .55rem;
+  color:var(--wine);
+  font-size:1.02rem;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.admin-bank-groups-fieldset .admin-bank-help{
+  margin:.1rem 0 1rem;
+  color:#80616a;
+  font-size:.88rem;
+}
+.admin-bank-group-options{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.75rem;
+}
+.admin-bank-group-option{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  min-height:66px;
+  padding:.8rem .65rem;
+  border:1.5px solid #efd0d5;
+  border-radius:14px;
+  background:#fff;
+  color:var(--wine);
+  cursor:pointer;
+  user-select:none;
+  font-size:1.08rem;
+  font-weight:850;
+  letter-spacing:.015em;
+  box-shadow:0 3px 10px #5a071608;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.admin-bank-group-option:hover{
+  border-color:#e8798b;
+  background:#fffafb;
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px #5a071614;
+}
+.admin-bank-group-option input{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  margin:0;
+  border:1.6px solid #c99aa3;
+  border-radius:5px;
+  background:#fff;
+  cursor:pointer;
+  display:grid;
+  place-content:center;
+}
+.admin-bank-group-option input::before{
+  content:"";
+  width:8px;
+  height:5px;
+  border:solid #fff;
+  border-width:0 0 2px 2px;
+  transform:rotate(-45deg) scale(0);
+  transition:transform .12s ease;
+}
+.admin-bank-group-option input:checked{
+  border-color:var(--red);
+  background:var(--red);
+}
+.admin-bank-group-option input:checked::before{transform:rotate(-45deg) scale(1)}
+.admin-bank-group-option:has(input:checked){
+  border-color:var(--red);
+  background:linear-gradient(145deg,#fff0f2,#ffe3e8);
+  color:#a20d2c;
+  box-shadow:0 5px 15px #e11d3f1c;
+}
+.admin-bank-group-option:focus-within{
+  outline:3px solid #ffb3bd;
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  .admin-bank-group-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .admin-bank-group-option{min-height:58px}
+}
+@media(max-width:380px){
+  .admin-bank-groups-fieldset{padding:.85rem}
+  .admin-bank-group-option{font-size:1rem}
+}
