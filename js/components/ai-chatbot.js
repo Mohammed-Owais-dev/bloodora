@@ -52,8 +52,8 @@
     if (open) input.focus();
   }
   launcher.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => setOpen(false));
-  minimize.addEventListener('click', () => setOpen(false));
+  close.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
+  minimize.addEventListener('click', () => fullPage ? window.location.assign('../index.html') : setOpen(false));
 
   function addMessage(text, type) {
     const item = document.createElement('div');
