@@ -78,3 +78,45 @@ button:disabled{opacity:.6;cursor:wait}
 @keyframes stock-sheen{0%,65%,100%{transform:translateX(-140%)}82%{transform:translateX(340%)}}
 @media(max-width:600px){.stock-trust{grid-template-columns:auto 1fr;gap:.85rem;padding:1rem}.stock-trust-mark{display:none}}
 @media(prefers-reduced-motion:reduce){.stock-trust::before,.stock-trust-pulse::before,.stock-trust-pulse::after{animation:none}}
+
+
+/* Blood bank directory refresh */
+.blood-bank-page{width:min(1180px,94vw);max-width:1180px;padding-top:3rem}
+.bank-page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem}
+.bank-eyebrow{display:inline-block;margin-bottom:.65rem;color:#b11b39;font-size:.72rem;font-weight:800;letter-spacing:.15em}
+.bank-page-heading h1{margin-bottom:.5rem;color:var(--night);font-size:clamp(2.1rem,5vw,3.5rem)}
+.bank-page-heading p,.bank-list-heading p{margin:0;color:#80666c}
+.bank-locate-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;white-space:nowrap}
+.bank-locate-btn span{font-size:1.25rem}
+.bank-map-panel{overflow:hidden;margin:0 0 2.5rem;border:1px solid #f0d3d9;border-radius:24px;background:#fff;box-shadow:0 14px 40px #5a071612}
+.bank-map-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem}
+.bank-map-heading strong,.bank-map-heading small{display:block}.bank-map-heading strong{color:var(--wine)}.bank-map-heading small{margin-top:.2rem;color:#856b71;font-size:.78rem}
+.map-key{display:flex;align-items:center;gap:.45rem;color:#6d5158;font-size:.78rem;font-weight:700}.map-key i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #e11d3f18}
+#map{height:340px;min-height:300px;margin:0!important;border-radius:0!important;overflow:hidden}
+.bank-list-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:1rem}
+.bank-list-heading h2{margin:0 0 .3rem;color:var(--night);font-size:1.55rem}
+.bank-list-heading p{font-size:.85rem}
+.bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.bank-list-card{position:relative;min-width:0;padding:1.35rem;border:1px solid #f0dce0;border-radius:22px;background:#fff;box-shadow:0 10px 28px #5a07160b;animation:bank-card-enter .55s both;animation-delay:calc(var(--card-index,0)*55ms);transition:transform .25s,border-color .25s,box-shadow .25s}
+.bank-list-card:hover{transform:translateY(-4px);border-color:#e9a8b4;box-shadow:0 18px 36px #5a071618}
+.bank-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
+.bank-verified{display:inline-flex;align-items:center;gap:.4rem;color:#16734a;font-size:.67rem;font-weight:800;letter-spacing:.09em}
+.bank-verified::before{content:"✓";display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e4f6ec;font-size:.7rem}
+.bank-card-number{color:#c9aeb4;font-size:.75rem;font-weight:800;letter-spacing:.08em}
+.bank-card-identity{display:flex;align-items:center;gap:.85rem}
+.bank-card-symbol{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ffe9ed,#ffd6de);color:#a20d2c;font-size:1.5rem;font-weight:800}
+.bank-card-name{min-width:0}.bank-card-name h3{margin:0;color:var(--night);font-size:1.08rem;overflow-wrap:anywhere}.bank-card-name p{margin:.25rem 0 0;color:#a20d2c;font-size:.82rem;font-weight:700}
+.bank-card-address{min-height:2.8em;margin:1rem 0 1.1rem;padding-left:1.7rem;position:relative;color:#765f65;font-size:.86rem;line-height:1.6}
+.bank-card-address::before{content:"⌖";position:absolute;left:0;top:0;color:var(--red);font-size:1.1rem}
+.bank-card-actions{display:flex;flex-wrap:wrap;gap:.6rem;padding-top:1rem;border-top:1px solid #f3e5e8}
+.bank-card-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.65rem .9rem;border-radius:11px;text-decoration:none;font-size:.8rem;font-weight:800;transition:transform .2s,background .2s}
+.bank-card-actions a:hover{transform:translateY(-2px)}
+.bank-card-call{background:var(--wine);color:#fff}.bank-card-call:hover{background:var(--red)}
+.bank-card-directions{background:#fff0f3;color:#9e1632}.bank-card-directions:hover{background:#ffe0e6}
+.bank-card-no-phone{align-self:center;color:#927a80;font-size:.78rem}
+.bank-empty{grid-column:1/-1;padding:3rem 1rem;border:1px dashed #e7b8c1;border-radius:22px;background:#fff;text-align:center}
+.bank-empty-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 1rem;border-radius:18px;background:#ffe8ec;color:var(--red);font-size:1.8rem}
+.bank-empty h3{margin:0 0 .4rem;color:var(--wine)}.bank-empty p{margin:0;color:#80666c}
+@keyframes bank-card-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.blood-bank-page{padding:2rem 1rem}.bank-page-heading{align-items:stretch;flex-direction:column}.bank-locate-btn{width:100%}.bank-list{grid-template-columns:1fr}#map{height:290px;min-height:260px}}
+@media(prefers-reduced-motion:reduce){.bank-list-card{animation:none;transition:none}}
