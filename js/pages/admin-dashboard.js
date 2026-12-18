@@ -41,6 +41,52 @@
         const b=el('button',name);b.setAttribute('aria-selected',String(name===active));b.onclick=()=>{active=name;render();};tabs.append(b);
       }
       const panel=document.querySelector('#admin-records');panel.replaceChildren(el('h2',active));
+      if(active==='Banks'){
+        const form=el('form',null,'admin-bank-form');
+        form.innerHTML='';
+        const fields=[
+          ['name','Blood bank name','text','e.g. Government Blood Bank'],
+          ['city','City','text','e.g. Machilipatnam'],
+          ['address','Full address','text','Street, area, landmark'],
+          ['phone','Contact number','tel','Contact number'],
+          ['lat','Latitude','number','e.g. 16.1875'],
+          ['lng','Longitude','number','e.g. 81.1389']
+        ];
+        const inputs={};
+        for(const [name,labelText,type,placeholder] of fields){
+          const wrap=el('label',null,'admin-bank-field');
+          wrap.append(el('span',labelText));
+          const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
+          if(name==='lat'){input.step='any';input.min='-90';input.max='90';}
+          if(name==='lng'){input.step='any';input.min='-180';input.max='180';}
+          if(name==='phone'){input.maxLength=20;}
+          inputs[name]=input;wrap.append(input);form.append(wrap);
+        }
+        const note=el('p','Latitude and longitude are required to place the bank on the BloodOra map. You can get them from Google Maps by right-clicking the exact location.','admin-bank-help');
+        const submit=el('button','Add blood bank','admin-action');submit.type='submit';
+        form.append(note,submit);
+        form.addEventListener('submit',async event=>{
+          event.preventDefault();
+          if(!form.reportValidity())return;
+          const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
+          const lat=Number(values.lat),lng=Number(values.lng);
+          if(!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Enter valid latitude and longitude values.');return;}
+          submit.disabled=true;message('Adding blood bank…');
+          try{
+            const result=await db.from('blood_banks').insert({
+              name:values.name,city:values.city,address:values.address,phone:values.phone,
+              lat,lng,verified:false
+            });
+            if(result.error){message('Could not add blood bank: '+result.error.message);return;}
+            form.reset();
+            await load();
+            active='Banks';render();
+            message('Blood bank added successfully. Verify it from the Banks list to make it public.');
+          }catch(error){message('Could not add blood bank: '+error.message);}
+          finally{submit.disabled=false;}
+        });
+        panel.append(form);
+      }
       if(!data[active].length) panel.append(el('p','No records available.'));
       for(const r of data[active]){
         const row=el('article',null,'admin-record'), info=el('div'), actions=el('div',null,'admin-actions');
