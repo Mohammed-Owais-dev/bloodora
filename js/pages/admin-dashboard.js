@@ -17,7 +17,8 @@
         Requests: db.from('requests').select('id,blood_group,units,hospital,status,created_at').order('created_at',{ascending:false}).limit(500),
         Banks: db.from('blood_banks').select('id,name,city,verified').limit(500),
         Donors: db.from('donors').select('blood_group,city,available').limit(500),
-        Inventory: db.from('inventory').select('bank_id,blood_group,available,updated_at').limit(1000)
+        Inventory: db.from('inventory').select('bank_id,blood_group,available,updated_at').limit(1000),
+        Camps: db.from('camps').select('id,title,organizer,venue,city,camp_date').order('camp_date',{ascending:false}).limit(500)
       };
       const results = await Promise.all(Object.entries(queries).map(async ([k,q])=>[k,await q]));
       const errors=[];
@@ -194,6 +195,52 @@
           mapCanvas.textContent='Map could not load. Please refresh the page.';
           locate.disabled=true;
         }
+      }
+      if(active==='Camps'){
+        const form=el('form',null,'admin-camp-form');
+        const fields=[
+          ['title','Camp name','text','e.g. Community Blood Donation Camp'],
+          ['organizer','Organiser','text','Hospital, organisation or team'],
+          ['venue','Venue','text','Hospital, college or event location'],
+          ['city','City','text','e.g. Machilipatnam'],
+          ['camp_date','Camp date','date','']
+        ];
+        const inputs={};
+        for(const [name,labelText,type,placeholder] of fields){
+          const label=el('label',null,'admin-camp-field');
+          label.append(el('span',labelText));
+          const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
+          if(name==='camp_date')input.min=new Date().toISOString().slice(0,10);
+          inputs[name]=input;label.append(input);form.append(label);
+        }
+        const submit=el('button','Add donation camp','admin-action');submit.type='submit';
+        form.append(submit);
+        form.addEventListener('submit',async event=>{
+          event.preventDefault();
+          if(!form.reportValidity())return;
+          const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
+          submit.disabled=true;message('Adding donation camp…');
+          try{
+            const result=await db.from('camps').insert(values).select('id').single();
+            if(result.error){message('Could not add camp: '+result.error.message);return;}
+            form.reset();
+            await load();
+            active='Camps';render();
+            message('Donation camp added successfully. It is now listed on the Camps page.');
+          }catch(error){message('Could not add camp: '+error.message);}
+          finally{submit.disabled=false;}
+        });
+        panel.append(form);
+        const listHeading=el('h3','Existing camps','admin-camp-list-heading');
+        panel.append(listHeading);
+        if(!data.Camps.length){panel.append(el('p','No camps have been added yet.'));return;}
+        for(const camp of data.Camps){
+          const card=el('article',null,'admin-camp-record');
+          const details=el('div',null,'admin-camp-record-details');
+          details.append(el('strong',camp.title),el('p',camp.organizer+' · '+camp.venue+', '+camp.city),el('span',new Date(camp.camp_date+'T00:00:00').toLocaleDateString()));
+          card.append(details);panel.append(card);
+        }
+        return;
       }
       if(active==='Blood Groups'){
         panel.append(el('p','Blood groups found in registered donors and bank inventory. Counts are based on the records currently loaded.'));
