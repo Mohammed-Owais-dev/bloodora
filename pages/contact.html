@@ -1,24 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact BloodOra</title>
-<meta name="description" content="Get in touch with the BloodOra team for questions, feedback and support.">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="theme-color" content="#e31e45">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact BloodOra | Help & Support</title>
+<meta name="description" content="Contact BloodOra for platform help, feedback, blood bank listing corrections and partnership enquiries.">
+<meta name="theme-color" content="#e11d3f">
 <link rel="canonical" href="https://blood-ora.vercel.app/pages/contact.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="BloodOra">
-<meta property="og:title" content="Contact BloodOra">
-<meta property="og:description" content="Get in touch with the BloodOra team for questions, feedback and support.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BloodOra">
+<meta property="og:title" content="Contact BloodOra"><meta property="og:description" content="We're here to help with BloodOra platform questions and feedback.">
 <meta property="og:url" content="https://blood-ora.vercel.app/pages/contact.html">
-<meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Contact BloodOra">
-<meta name="twitter:description" content="Get in touch with the BloodOra team for questions, feedback and support.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact BloodOra","description":"Get in touch with the BloodOra team for questions, feedback and support.","url":"https://blood-ora.vercel.app/pages/contact.html","isPartOf":{"@type":"WebSite","name":"BloodOra","url":"https://blood-ora.vercel.app/"},"inLanguage":"en-IN"}</script>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/contact.css">
+<link rel="icon" href="../assets/icons/drop.svg">
+</head>
+<body>
 <header class="bar"><a class="logo" href="../index.html">BloodOra</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
-<main class="page"><h1>Contact us</h1><div class="card"><h3>Emergency</h3><p>Go to the nearest hospital or call an ambulance.</p><a class="btn link" href="tel:108">Call 108</a></div><div class="card"><h3>BloodOra support</h3><p>Questions about your account or a blood bank listing? Email us.</p><a href="mailto:support@example.com">support@example.com</a></div><p id="msg" role="status"></p></main>
+<main class="contact-page">
+<section class="contact-hero">
+  <div class="contact-hero-copy"><span class="contact-kicker">WE'RE HERE TO HELP</span><h1>Let's talk.<br><span>We're listening.</span></h1><p>Questions, feedback, or something that needs fixing? Tell us what you need help with.</p><a class="contact-primary-link" href="#contact-form">Send a message <span aria-hidden="true">↓</span></a></div>
+  <div class="contact-hero-art" aria-hidden="true"><div class="contact-orbit orbit-one"></div><div class="contact-orbit orbit-two"></div><div class="contact-drop">+</div><span class="contact-art-caption">Every connection<br>can make a difference.</span></div>
+</section>
+<section class="contact-quick" aria-label="Quick help">
+  <a class="contact-quick-card" href="find-blood.html"><span class="contact-icon" aria-hidden="true">⌕</span><span><strong>Find blood</strong><small>Search blood availability and nearby banks.</small></span><b aria-hidden="true">↗</b></a>
+  <a class="contact-quick-card" href="blood-banks.html"><span class="contact-icon" aria-hidden="true">＋</span><span><strong>Blood bank details</strong><small>Browse listed blood banks and their details.</small></span><b aria-hidden="true">↗</b></a>
+  <a class="contact-quick-card" href="emergency-request.html"><span class="contact-icon" aria-hidden="true">!</span><span><strong>Emergency request</strong><small>Go to the emergency request page.</small></span><b aria-hidden="true">↗</b></a>
+</section>
+<section class="contact-content">
+  <div class="contact-form-intro"><span class="contact-kicker">CONTACT FORM</span><h2>How can we help?</h2><p>Share a few details and prepare a message you can send through your preferred support channel.</p><div class="contact-note"><strong>Important</strong><p>Do not include passwords, OTPs, medical records, or other sensitive personal information.</p></div></div>
+  <form class="contact-form" id="contact-form">
+    <div class="contact-form-heading"><h3>Write to BloodOra</h3><span>All fields marked * are required</span></div>
+    <div class="contact-fields">
+      <label>Your name *<input name="name" autocomplete="name" maxlength="80" required placeholder="Enter your name"></label>
+      <label>Email address *<input name="email" type="email" autocomplete="email" maxlength="120" required placeholder="you@example.com"></label>
+      <label class="field-wide">What is this about? *<select name="topic" required><option value="">Choose a topic</option><option>Account and login</option><option>Blood bank information correction</option><option>Website issue or bug</option><option>Feedback or suggestion</option><option>Partnership or volunteering</option><option>Other question</option></select></label>
+      <label class="field-wide">Subject *<input name="subject" maxlength="120" required placeholder="A short title for your message"></label>
+      <label class="field-wide">Your message *<textarea name="message" rows="6" maxlength="1500" required placeholder="Tell us how we can help..."></textarea><small class="contact-counter"><span id="contact-count">0</span>/1500 characters</small></label>
+    </div>
+    <div class="contact-form-actions"><button class="btn" type="submit">Prepare message <span aria-hidden="true">→</span></button><button class="contact-reset" type="reset">Clear form</button></div>
+    <p class="contact-form-status" id="contact-status" role="status" aria-live="polite"></p>
+    <div class="contact-message-preview" id="contact-preview" hidden><div><strong>Your message is ready</strong><span>Copy it and paste it into your preferred email or support channel.</span></div><button type="button" class="btn" id="contact-copy">Copy message</button><textarea id="contact-output" readonly aria-label="Prepared message"></textarea></div>
+    <p class="contact-privacy">This form prepares a message in your browser. It does not send or store your information.</p>
+  </form>
+</section>
+<section class="contact-faq"><div><span class="contact-kicker">QUICK ANSWERS</span><h2>Frequently asked questions</h2><p>Some useful places to start before sending a message.</p></div><div class="contact-faq-list">
+  <details><summary>Can BloodOra confirm live blood stock?</summary><p>Availability shown on the platform may change. Always contact the listed blood bank or hospital directly to confirm current stock and requirements.</p></details>
+  <details><summary>How do I report incorrect blood bank information?</summary><p>Choose “Blood bank information correction” in the form and include the public listing name and the detail that needs correction. Do not include private patient information.</p></details>
+  <details><summary>I cannot log in. What should I do?</summary><p>Check that your email address is correct and use the available sign-in or password recovery options on the login page. Never share your password or OTP.</p></details>
+  <details><summary>Is this contact form for medical emergencies?</summary><p>No. BloodOra is not an emergency medical service. For urgent medical help, contact a hospital or local emergency services immediately.</p></details>
+</div></section>
+<section class="contact-emergency"><div><span class="contact-kicker">NEED URGENT HELP?</span><h2>Don't wait for a website reply.</h2><p>For a medical emergency in India, call 112 or contact the nearest hospital directly. BloodOra cannot dispatch an ambulance or guarantee blood availability.</p></div><a href="tel:112" class="contact-emergency-call">Call 112 <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer><p>© <span id="contact-year"></span> BloodOra. Built to help people connect.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/services/inventory.js"></script><script src="../js/services/donors.js"></script><script src="../js/services/banks.js"></script><script src="../js/services/requests.js"></script><script src="../js/services/camps.js"></script><script src="../js/utils/validation.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/utils/helpers.js"></script>
-<script src="../js/components/effects.js"></script></body></html>
+<script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/components/effects.js"></script><script src="../js/pages/contact.js"></script>
+</body></html>
