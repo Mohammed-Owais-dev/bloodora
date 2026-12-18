@@ -168,3 +168,84 @@
 #bloodora-ai-widget .boa-message table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:10px 0;font-size:.92em;background:#fff}
 #bloodora-ai-widget .boa-message th{padding:9px 11px;background:#fae9ed;color:#4b1425;text-align:left;font-weight:800}
 #bloodora-ai-widget .boa-message td{padding:8px 11px;border:1px solid #f0e1e5;text-align:left;vertical-align:top}
+
+/* BloodOra brand alignment — match the main site's wine/red/paper palette */
+#bloodora-ai-widget{
+  --boa-night:#21030a;
+  --boa-wine:#5a0716;
+  --boa-red:#e11d3f;
+  --boa-coral:#ff6b6b;
+  --boa-rose:#ffe4e8;
+  --boa-paper:#fff7f8;
+  --boa-ink:#2a0e14;
+}
+#bloodora-ai-widget.boa-full-page{
+  background:var(--boa-paper)!important;
+  color:var(--boa-ink);
+}
+#bloodora-ai-widget.boa-full-page .boa-header{
+  background:linear-gradient(110deg,var(--boa-night),var(--boa-wine))!important;
+  border-bottom:1px solid #5a071622;
+  box-shadow:0 5px 20px #21030a18;
+}
+#bloodora-ai-widget.boa-full-page .boa-mark{
+  background:#ffffff16;border:1px solid #ffffff30;
+}
+#bloodora-ai-widget.boa-full-page .boa-mark svg{stroke:#fff7f8}
+#bloodora-ai-widget.boa-full-page .boa-brand strong{color:#fff7f8}
+#bloodora-ai-widget.boa-full-page .boa-brand strong:after{color:#ffc4ce}
+#bloodora-ai-widget.boa-full-page .boa-actions button{
+  color:#fff7f8;background:#ffffff12;border:1px solid #ffffff30;
+}
+#bloodora-ai-widget.boa-full-page .boa-actions button:hover{background:#ffffff25}
+#bloodora-ai-widget.boa-full-page .boa-messages{
+  background:#fff!important;border:1px solid #f0d9de;
+  box-shadow:0 10px 32px #5a071610;border-radius:18px;
+}
+#bloodora-ai-widget .boa-welcome-icon{
+  background:var(--boa-rose);border-color:#f4c5cf;box-shadow:0 8px 20px #5a071612;
+}
+#bloodora-ai-widget .boa-welcome-icon svg{stroke:var(--boa-red)}
+#bloodora-ai-widget .boa-eyebrow{color:var(--boa-red)}
+#bloodora-ai-widget .boa-welcome h1{color:var(--boa-night)}
+#bloodora-ai-widget .boa-welcome p{color:#70515a}
+#bloodora-ai-widget .boa-suggestions button{
+  color:var(--boa-ink);background:var(--boa-paper);border:1px solid #efd4da;
+}
+#bloodora-ai-widget .boa-suggestions button span{color:var(--boa-red)}
+#bloodora-ai-widget .boa-suggestions button:hover{
+  background:var(--boa-rose);border-color:#e9aab8;
+}
+#bloodora-ai-widget.boa-full-page .boa-bot{
+  color:var(--boa-ink);background:var(--boa-paper);
+  border:1px solid #efd4da;border-bottom-left-radius:6px;
+}
+#bloodora-ai-widget.boa-full-page .boa-user{
+  color:#fff;background:var(--boa-wine);
+  border:1px solid var(--boa-wine);border-bottom-right-radius:6px;
+}
+#bloodora-ai-widget.boa-full-page .boa-form{
+  background:#fff;border:1px solid #e9cbd2;
+  box-shadow:0 8px 24px #5a071610;border-radius:16px;
+}
+#bloodora-ai-widget.boa-full-page .boa-form textarea{
+  color:var(--boa-ink);background:#fff7f8;
+}
+#bloodora-ai-widget.boa-full-page .boa-form textarea::placeholder{color:#9b737d}
+#bloodora-ai-widget.boa-full-page .boa-form textarea:focus{
+  border-color:var(--boa-red);box-shadow:0 0 0 3px #e11d3f18;
+}
+#bloodora-ai-widget.boa-full-page .boa-form button{
+  color:#fff;background:var(--boa-red);box-shadow:0 4px 12px #e11d3f30;
+}
+#bloodora-ai-widget.boa-full-page .boa-form button:hover{background:var(--boa-wine)}
+#bloodora-ai-widget.boa-full-page .boa-note{color:#8b6871}
+#bloodora-ai-widget .boa-message h1,#bloodora-ai-widget .boa-message h2,
+#bloodora-ai-widget .boa-message h3,#bloodora-ai-widget .boa-message h4{
+  color:var(--boa-wine);
+}
+#bloodora-ai-widget .boa-message a{color:var(--boa-red)}
+#bloodora-ai-widget .boa-message th{background:var(--boa-rose);color:var(--boa-wine)}
+@media(max-width:700px){
+  #bloodora-ai-widget.boa-full-page .boa-header{background:linear-gradient(110deg,var(--boa-night),var(--boa-wine))!important}
+}
