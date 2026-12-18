@@ -18,7 +18,7 @@
         Banks: db.from('blood_banks').select('id,name,city,verified').limit(500),
         Donors: db.from('donors').select('blood_group,city,available').limit(500),
         Inventory: db.from('inventory').select('bank_id,blood_group,available,updated_at').limit(1000),
-        Camps: db.from('camps').select('id,title,organizer,venue,city,camp_date').order('camp_date',{ascending:false}).limit(500)
+        Camps: db.from('camps').select('id,title,organizer,venue,city,camp_date,lat,lng').order('camp_date',{ascending:false}).limit(500)
       };
       const results = await Promise.all(Object.entries(queries).map(async ([k,q])=>[k,await q]));
       const errors=[];
@@ -203,14 +203,30 @@
           ['organizer','Organiser','text','Hospital, organisation or team'],
           ['venue','Venue','text','Hospital, college or event location'],
           ['city','City','text','e.g. Machilipatnam'],
-          ['camp_date','Camp date','date','']
+          ['camp_date','Camp date','date',''],
+          ['lat','Latitude (optional)','number','Choose a point on the map'],
+          ['lng','Longitude (optional)','number','Choose a point on the map']
         ];
         const inputs={};
+        const mapWrap=el('div',null,'admin-camp-map-wrap');
+        mapWrap.append(el('strong','Pin the camp location (optional)','admin-camp-map-title'));
+        mapWrap.append(el('p','Search for the venue, click the map or drag the pin. You can still add a camp without coordinates.','admin-camp-map-help'));
+        const searchRow=el('div',null,'admin-camp-map-search');
+        const searchInput=el('input');searchInput.type='search';searchInput.placeholder='Search venue, area or city…';searchInput.setAttribute('aria-label','Search camp location');
+        const searchBtn=el('button','Search','admin-action');searchBtn.type='button';
+        searchRow.append(searchInput,searchBtn);
+        const searchResults=el('div',null,'admin-camp-map-results');searchResults.setAttribute('aria-live','polite');
+        const mapCanvas=el('div',null,'admin-camp-map');mapCanvas.id='admin-camp-location-map';
+        mapWrap.append(searchRow,searchResults,mapCanvas);
+        form.append(mapWrap);
         for(const [name,labelText,type,placeholder] of fields){
-          const label=el('label',null,'admin-camp-field');
+          const label=el('label',null,'admin-camp-field'+(name==='lat'||name==='lng'?' admin-camp-coordinate':''));
           label.append(el('span',labelText));
-          const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
+          const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.autocomplete='off';
+          input.required=!['lat','lng'].includes(name);
           if(name==='camp_date')input.min=new Date().toISOString().slice(0,10);
+          if(name==='lat'){input.step='any';input.min='-90';input.max='90';}
+          if(name==='lng'){input.step='any';input.min='-180';input.max='180';}
           inputs[name]=input;label.append(input);form.append(label);
         }
         const submit=el('button','Add donation camp','admin-action');submit.type='submit';
@@ -219,26 +235,72 @@
           event.preventDefault();
           if(!form.reportValidity())return;
           const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
+          const hasLat=!!values.lat,hasLng=!!values.lng;
+          if(hasLat!==hasLng){message('Enter both latitude and longitude, or leave both blank.');return;}
+          if(hasLat){
+            const lat=Number(values.lat),lng=Number(values.lng);
+            if(!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Please choose a valid map location.');return;}
+            values.lat=lat;values.lng=lng;
+          }else{delete values.lat;delete values.lng;}
           submit.disabled=true;message('Adding donation camp…');
           try{
             const result=await db.from('camps').insert(values).select('id').single();
             if(result.error){message('Could not add camp: '+result.error.message);return;}
             form.reset();
-            await load();
-            active='Camps';render();
-            message('Donation camp added successfully. It is now listed on the Camps page.');
+            await load();active='Camps';render();
+            message('Donation camp added successfully.');
           }catch(error){message('Could not add camp: '+error.message);}
           finally{submit.disabled=false;}
         });
         panel.append(form);
-        const listHeading=el('h3','Existing camps','admin-camp-list-heading');
-        panel.append(listHeading);
+        if(window.L){
+          const campMap=L.map(mapCanvas).setView([20.5937,78.9629],5);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(campMap);
+          let marker=null;
+          const setPoint=point=>{
+            inputs.lat.value=point.lat.toFixed(7);inputs.lng.value=point.lng.toFixed(7);
+            if(!marker)marker=L.marker(point,{draggable:true}).addTo(campMap);else marker.setLatLng(point);
+            marker.off('dragend').on('dragend',()=>setPoint(marker.getLatLng()));
+          };
+          const syncPoint=()=>{
+            if(!inputs.lat.value.trim()||!inputs.lng.value.trim())return;
+            const lat=Number(inputs.lat.value),lng=Number(inputs.lng.value);
+            if(Number.isFinite(lat)&&lat>=-90&&lat<=90&&Number.isFinite(lng)&&lng>=-180&&lng<=180){
+              const point=L.latLng(lat,lng);campMap.setView(point,15);setPoint(point);
+            }
+          };
+          inputs.lat.addEventListener('change',syncPoint);inputs.lng.addEventListener('change',syncPoint);
+          campMap.on('click',event=>setPoint(event.latlng));
+          const search=async()=>{
+            const query=searchInput.value.trim();if(!query){searchResults.textContent='Enter a venue or city to search.';return;}
+            searchBtn.disabled=true;searchResults.textContent='Searching…';
+            try{
+              const response=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q='+encodeURIComponent(query),{headers:{Accept:'application/json'}});
+              if(!response.ok)throw new Error('Place search is temporarily unavailable.');
+              const places=await response.json();searchResults.replaceChildren();
+              if(!places.length){searchResults.textContent='No matching places found.';return;}
+              for(const place of places){
+                const option=el('button',place.display_name,'admin-camp-map-result');option.type='button';
+                option.onclick=()=>{const point=L.latLng(Number(place.lat),Number(place.lon));campMap.setView(point,16);setPoint(point);searchResults.textContent='Location selected. Drag the pin to adjust it.';};
+                searchResults.append(option);
+              }
+            }catch(error){searchResults.textContent=error.message;}
+            finally{searchBtn.disabled=false;}
+          };
+          searchBtn.onclick=search;
+          searchInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();search();}});
+          setTimeout(()=>campMap.invalidateSize(),100);
+        }else{mapCanvas.textContent='Map could not load. You can still enter coordinates manually.';}
+        panel.append(el('h3','Existing camps','admin-camp-list-heading'));
         if(!data.Camps.length){panel.append(el('p','No camps have been added yet.'));return;}
         for(const camp of data.Camps){
           const card=el('article',null,'admin-camp-record');
           const details=el('div',null,'admin-camp-record-details');
           details.append(el('strong',camp.title),el('p',camp.organizer+' · '+camp.venue+', '+camp.city),el('span',new Date(camp.camp_date+'T00:00:00').toLocaleDateString()));
+          if(camp.lat!=null&&camp.lng!=null)details.append(el('a','Open map location ↗','admin-camp-map-link'));
           card.append(details);panel.append(card);
+          const link=details.querySelector('a');
+          if(link){link.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(camp.lat+','+camp.lng);link.target='_blank';link.rel='noopener noreferrer';}
         }
         return;
       }
