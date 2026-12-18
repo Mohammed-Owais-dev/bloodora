@@ -32,3 +32,10 @@
  .admin-record{align-items:flex-start}
  .admin-actions{width:100%}
 }
+
+.admin-bank-map-wrap{grid-column:1/-1;display:grid;gap:.5rem}
+.admin-bank-map-title{color:var(--wine);font-size:1rem}
+.admin-bank-map{width:100%;height:360px;border:1px solid #f3c6cd;border-radius:14px;overflow:hidden;z-index:0}
+.admin-bank-map-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.admin-bank-field input[readonly]{background:#fffafb;cursor:default}
+@media(max-width:600px){.admin-bank-map{height:300px}}
