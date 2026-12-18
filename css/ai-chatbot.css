@@ -52,3 +52,5 @@
 #bloodora-ai-widget .boa-message em{font-style:italic}
 #bloodora-ai-widget .boa-message code{padding:2px 5px;border-radius:5px;background:#f7dfe4;font-family:monospace;font-size:.95em}
 #bloodora-ai-widget .boa-message h3,#bloodora-ai-widget .boa-message h4{margin:4px 0 8px;font-size:1.05em;font-weight:800}
+
+#bloodora-ai-widget .boa-bot{line-height:1.65}#bloodora-ai-widget .boa-bot p{margin:0 0 10px}#bloodora-ai-widget .boa-bot p:last-child{margin-bottom:0}#bloodora-ai-widget .boa-bot ul,#bloodora-ai-widget .boa-bot ol{padding-left:23px;margin:7px 0 11px}#bloodora-ai-widget .boa-bot li{margin:5px 0;padding-left:2px}#bloodora-ai-widget .boa-bot strong{font-weight:800}#bloodora-ai-widget .boa-bot h3,#bloodora-ai-widget .boa-bot h4{font-weight:800;margin:5px 0 9px}
