@@ -3,68 +3,64 @@
   const menu = document.querySelector('.menu');
   if (!nav) return;
 
-  const inPages = /\/pages\//.test(window.location.pathname);
-  const root = inPages ? '' : 'pages/';
-  const here = window.location.pathname.split('/').pop() || 'index.html';
-  const pageUrl = page => root + page;
+  const inPages = /\\/pages\\//.test(window.location.pathname);
+  const base = inPages ? '../' : '';
+  const pageUrl = (page) => base + 'pages/' + page;
+  const homeUrl = base + 'index.html';
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  // Mobile navigation should work independently of authentication.
+  // Public navigation is built first and never depends on authentication.
+  const publicLinks = [
+    { href: homeUrl, label: 'Home', page: 'index.html' },
+    { href: pageUrl('find-blood.html'), label: 'Find blood', page: 'find-blood.html' },
+    { href: pageUrl('availability.html'), label: 'Availability', page: 'availability.html' },
+    { href: pageUrl('blood-banks.html'), label: 'Blood banks', page: 'blood-banks.html' },
+    { href: pageUrl('camps.html'), label: 'Camps', page: 'camps.html' },
+    { href: pageUrl('register.html'), label: 'Donate', page: 'register.html' },
+    { href: pageUrl('emergency-request.html'), label: 'Emergency', page: 'emergency-request.html' },
+    { href: pageUrl('contact.html'), label: 'Contact', page: 'contact.html' },
+    { href: pageUrl('login.html'), label: 'Log in', page: 'login.html', id: 'public-login-link' }
+  ];
+
+  nav.replaceChildren();
+  for (const item of publicLinks) {
+    const link = document.createElement('a');
+    link.href = item.href;
+    link.textContent = item.label;
+    if (item.id) link.id = item.id;
+    if (item.page === currentPage) link.setAttribute('aria-current', 'page');
+    nav.append(link);
+  }
+
   menu?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', String(open));
   });
 
-  const addLink = (page, label, first = false) => {
-    const existing = [...nav.querySelectorAll('a')].find(a =>
-      (a.getAttribute('href') || '').split('#')[0].endsWith(page)
-    );
-    if (existing) return existing;
-    const link = document.createElement('a');
-    link.href = pageUrl(page);
-    link.textContent = label;
-    if (first) nav.prepend(link);
-    else nav.append(link);
-    return link;
-  };
+  document.body.classList.add('page-' + currentPage.replace('.html', ''));
 
-  // Public links are always rendered, including for signed-out visitors.
-  addLink('index.html', 'Home', true).href = inPages ? '../index.html' : 'index.html';
-  addLink('contact.html', 'Contact');
-
-  const loginLink = addLink('login.html', 'Log in');
-  const moveLoginLast = () => {
-    const login = nav.querySelector('a[href$="login.html"]');
-    if (login) nav.append(login);
-  };
-  moveLoginLast();
-
-  document.body.classList.add('page-' + here.replace('.html', ''));
-  nav.querySelectorAll('a').forEach(link => {
-    const href = link.getAttribute('href') || '';
-    if (href.split('#')[0].endsWith(here)) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-
-  // Authentication only changes the optional account controls. It must never
-  // prevent the public navigation from rendering or working.
+  // The public links above remain usable if Supabase is unavailable or the
+  // visitor is signed out. Authentication only adds account-specific controls.
   (async () => {
     let session = null;
     try {
-      const result = await db.auth.getSession();
-      session = result?.data?.session || null;
+      if (!window.db?.auth?.getSession) return;
+      const { data, error } = await db.auth.getSession();
+      if (error) throw error;
+      session = data?.session || null;
     } catch (error) {
-      console.warn('Could not read sign-in session; showing public navigation.', error);
+      console.warn('Could not read sign-in session; keeping public navigation.', error);
       return;
     }
 
     if (!session) return;
 
-    nav.querySelectorAll('a[href$="login.html"]').forEach(a => a.remove());
-    nav.querySelectorAll('a[href$="register.html"]').forEach(a => {
-      a.href = pageUrl('account.html#donor');
-      a.textContent = 'Donate';
-    });
-    addLink('account.html#donor', 'Donate');
+    nav.querySelector('#public-login-link')?.remove();
+    const donate = [...nav.querySelectorAll('a')].find(a => a.textContent === 'Donate');
+    if (donate) {
+      donate.href = pageUrl('account.html') + '#donor';
+      donate.textContent = 'Donate';
+    }
 
     const profile = document.createElement('div');
     profile.className = 'profile-menu';
@@ -96,7 +92,6 @@
     logout.addEventListener('click', async () => {
       logout.disabled = true;
       logout.textContent = 'Logging out…';
-      const loginUrl = new URL(pageUrl('login.html'), window.location.href).href;
       try {
         await db.auth.signOut({ scope: 'local' });
       } catch (error) {
@@ -116,7 +111,7 @@
         } catch (error) {
           console.warn('Could not clear local auth storage:', error);
         }
-        window.location.replace(loginUrl);
+        window.location.replace(pageUrl('login.html'));
       }
     });
     dropdown.append(logout);
@@ -134,19 +129,21 @@
     });
 
     profile.append(toggle, dropdown);
-    nav.append(profile);
 
     try {
-      const { data: role } = await db.from('profiles').select('role')
+      const { data: role, error } = await db.from('profiles').select('role')
         .eq('id', session.user.id).maybeSingle();
+      if (error) throw error;
       if (role?.role) {
         const dashboard = document.createElement('a');
         dashboard.href = pageUrl(role.role + '-dashboard.html');
         dashboard.textContent = 'Dashboard';
-        nav.insertBefore(dashboard, profile);
+        nav.append(dashboard);
       }
     } catch (error) {
       console.warn('Could not load account role; profile menu remains available.', error);
     }
+
+    nav.append(profile);
   })();
 })();
