@@ -60,3 +60,21 @@ body>footer{margin-top:auto}
 .profile-dropdown a:hover,.profile-dropdown button:hover{background:var(--rose)}
 .notice{margin:.75rem 0;padding:.8rem 1rem;border-radius:12px;background:#fff0f2;color:var(--wine)}
 button:disabled{opacity:.6;cursor:wait}
+
+
+/* Animated stock confirmation notice */
+.stock-trust{position:relative;isolation:isolate;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.1rem;margin:1.5rem 0 2rem;padding:1.25rem 1.4rem;overflow:hidden;border:1px solid #f0b9c3;border-radius:20px;background:linear-gradient(115deg,#fff0f3 0%,#fff 52%,#ffe4e8 100%);box-shadow:0 12px 32px #5a071610}
+.stock-trust::before{content:"";position:absolute;z-index:-1;inset:0;width:42%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:translateX(-140%);animation:stock-sheen 5.5s ease-in-out infinite}
+.stock-trust-pulse{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffe0e6;color:var(--red)}
+.stock-trust-pulse::before,.stock-trust-pulse::after{content:"";position:absolute;inset:0;border:1.5px solid #e11d3f80;border-radius:50%;animation:stock-pulse 2.4s ease-out infinite}
+.stock-trust-pulse::after{animation-delay:1.2s}
+.stock-trust-pulse span{width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #e11d3f18}
+.stock-trust-copy{min-width:0}
+.stock-trust-eyebrow{margin:0 0 .2rem;color:#a20d2c;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.stock-trust-copy h2{margin:0 0 .35rem;color:var(--wine);font-size:clamp(1rem,2vw,1.3rem);line-height:1.3}
+.stock-trust-copy>p:last-child{margin:0;color:#68434c;font-size:.88rem;line-height:1.6}
+.stock-trust-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #e9aab5;border-radius:50%;color:var(--wine);font-weight:800}
+@keyframes stock-pulse{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+@keyframes stock-sheen{0%,65%,100%{transform:translateX(-140%)}82%{transform:translateX(340%)}}
+@media(max-width:600px){.stock-trust{grid-template-columns:auto 1fr;gap:.85rem;padding:1rem}.stock-trust-mark{display:none}}
+@media(prefers-reduced-motion:reduce){.stock-trust::before,.stock-trust-pulse::before,.stock-trust-pulse::after{animation:none}}
