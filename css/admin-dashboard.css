@@ -48,3 +48,61 @@
 .admin-bank-search-result:hover{background:var(--rose)}
 .admin-bank-map-search button:disabled{opacity:.6;cursor:wait}
 @media(max-width:480px){.admin-bank-map-search{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Consistent, high-contrast admin button interaction states */
+.admin-tabs button,
+.admin-action,
+.admin-bank-search-result{
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.admin-tabs button:hover{
+  background:var(--rose);
+  color:var(--wine);
+  border-color:var(--red);
+  transform:translateY(-1px);
+}
+.admin-tabs button[aria-selected=true],
+.admin-tabs button[aria-selected=true]:hover{
+  background:var(--wine);
+  color:#fff;
+  border-color:var(--wine);
+}
+.admin-action,
+.admin-action:hover{
+  color:#fff;
+}
+.admin-action:hover{
+  background:var(--wine);
+  border-color:var(--wine);
+  box-shadow:0 5px 14px #5a071629;
+  transform:translateY(-1px);
+}
+.admin-action:active,
+.admin-tabs button:active,
+.admin-bank-search-result:active{
+  transform:translateY(0);
+  box-shadow:none;
+}
+.admin-tabs button:focus-visible,
+.admin-action:focus-visible,
+.admin-bank-search-result:focus-visible{
+  outline:3px solid #ff9eae;
+  outline-offset:3px;
+  box-shadow:0 0 0 2px #fff;
+}
+.admin-action:disabled,
+.admin-tabs button:disabled,
+.admin-bank-search-result:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+.admin-bank-search-result:hover{
+  background:var(--wine);
+  color:#fff;
+  border-color:var(--wine);
+  transform:translateY(-1px);
+}
