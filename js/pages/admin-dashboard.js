@@ -186,6 +186,19 @@
           }
         } else if(active==='Banks'){
           info.append(el('strong',r.name),el('p',r.city+' · '+(r.verified?'Verified':'Pending')));
+          const bankStock=data.Inventory.filter(item=>item.bank_id===r.id);
+          const groupLine=el('div',null,'admin-bank-blood-groups');
+          groupLine.append(el('span','Blood groups:','admin-bank-groups-label'));
+          if(!bankStock.length){
+            groupLine.append(el('span','No blood groups added yet','admin-bank-no-groups'));
+          }else{
+            for(const item of bankStock){
+              const chip=el('span',item.blood_group+' · '+(item.available?'Available':'Unavailable'),'admin-bank-group-chip');
+              chip.classList.add(item.available?'is-available':'is-unavailable');
+              groupLine.append(chip);
+            }
+          }
+          info.append(groupLine);
           action(r.verified?'Unverify':'Verify',()=>confirm('Change bank verification?')&&act(db.from('blood_banks').update({verified:!r.verified}).eq('id',r.id)));
         } else if(active==='Donors'){
           info.append(el('strong',r.blood_group+' · '+r.city),el('p',r.available?'Available':'Unavailable'));
