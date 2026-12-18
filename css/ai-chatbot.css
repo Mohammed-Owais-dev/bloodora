@@ -42,3 +42,13 @@
 #bloodora-ai-widget.boa-full-page .boa-messages{width:100%;max-width:1000px;margin:0 auto;padding:28px 24px}
 #bloodora-ai-widget.boa-full-page .boa-form{width:100%;max-width:1000px;margin:0 auto;padding:14px 24px}
 #bloodora-ai-widget.boa-full-page .boa-note{padding-bottom:16px}
+
+/* Markdown formatting inside AI responses */
+#bloodora-ai-widget .boa-message p{margin:0 0 9px}
+#bloodora-ai-widget .boa-message p:last-child{margin-bottom:0}
+#bloodora-ai-widget .boa-message ul,#bloodora-ai-widget .boa-message ol{margin:5px 0 10px;padding-left:22px}
+#bloodora-ai-widget .boa-message li{padding-left:3px;margin:4px 0}
+#bloodora-ai-widget .boa-message strong{font-weight:800}
+#bloodora-ai-widget .boa-message em{font-style:italic}
+#bloodora-ai-widget .boa-message code{padding:2px 5px;border-radius:5px;background:#f7dfe4;font-family:monospace;font-size:.95em}
+#bloodora-ai-widget .boa-message h3,#bloodora-ai-widget .boa-message h4{margin:4px 0 8px;font-size:1.05em;font-weight:800}
