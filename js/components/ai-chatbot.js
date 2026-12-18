@@ -71,7 +71,18 @@
   }
 
   function renderMarkdown(container, markdown) {
-    const lines = String(markdown).replace(/\\r\\n?/g, '\\n').split('\\n');
+    // Clean common escaped Markdown and encoded line breaks returned by the AI API.
+    const cleaned = String(markdown)
+      .replace(/\\\\\\*\\\\\\*\\*/g, '**')
+      .replace(/\\\\\\*/g, '*')
+      .replace(/&#x0*a;/gi, '\\n')
+      .replace(/&#x0*d;/gi, '')
+      .replace(/&#10;|&#13;/gi, '\\n')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>');
+    const lines = cleaned.replace(/\\r\\n?/g, '\\n').split('\\n');
     let paragraph = [];
     let list = null;
     const flushParagraph = () => {
