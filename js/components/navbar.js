@@ -15,7 +15,7 @@
     { href: pageUrl('availability.html'), label: 'Availability', page: 'availability.html' },
     { href: pageUrl('blood-banks.html'), label: 'Blood banks', page: 'blood-banks.html' },
     { href: pageUrl('camps.html'), label: 'Camps', page: 'camps.html' },
-    { href: pageUrl('register.html'), label: 'Donate', page: 'register.html' },
+    { href: pageUrl('account.html'), label: 'Donate', page: 'account.html' },
     { href: pageUrl('emergency-request.html'), label: 'Emergency', page: 'emergency-request.html' },
     { href: pageUrl('contact.html'), label: 'Contact', page: 'contact.html' },
     { href: pageUrl('login.html'), label: 'Log in', page: 'login.html', id: 'public-login-link' }
