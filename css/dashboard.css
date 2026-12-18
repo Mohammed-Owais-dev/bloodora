@@ -19,15 +19,6 @@ footer div{display:grid;gap:.4rem;align-content:start}
 footer h3{font-size:1.1rem}
 footer a{text-decoration:none}
 
-/* Log in and create account */
-.page-login,.page-register{background:linear-gradient(150deg,var(--night),var(--wine) 340px,var(--paper) 340px)}
-.page-login .page,.page-register .page{max-width:760px}
-.page-login .page{max-width:460px}
-.page-login h1,.page-register h1{color:#fff;text-align:center}
-.page-register .card{grid-template-columns:1fr 1fr}
-.page-register .card .check,.page-register .card .btn{grid-column:1/-1}
-.page-login .page>p,.page-register .page>p{text-align:center;font-weight:700}
-
 @media(max-width:1200px){
   .menu{display:block}
   .bar nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;max-height:70vh;overflow:auto}
@@ -59,15 +50,16 @@ footer a{text-decoration:none}
 .groups button::before { width: 74%; bottom: 8%; }
 .groups button span { position: relative; top: .5rem; }
 
-
-/* Login and create account: visible title, wider form */
+/* Login and create account */
 body.page-login, body.page-register {
   background: linear-gradient(var(--wine), var(--wine)) top / 100% 420px no-repeat, var(--paper);
 }
 .page-login .page { max-width: 700px; }
 .page-register .page { max-width: 980px; }
 .page-login .page, .page-register .page { width: 100%; }
-.page-login h1, .page-register h1 { font-size: clamp(1.8rem, 4vw, 3rem); color: #fff; }
+.page-login h1, .page-register h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+.page-login h1 { color: var(--wine); }
+.page-register h1 { color: #fff; }
 .card label { align-content: end; }
 
 /* Home page on mobile */
