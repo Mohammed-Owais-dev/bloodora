@@ -6,21 +6,43 @@ let banks = [];
 function pin(lat, lng, text, color) {
   const label = document.createElement('span');
   label.textContent = text;
-  return L.circleMarker([lat, lng], { color }).bindPopup(label);
+  return L.circleMarker([lat, lng], { color, fillColor: color, fillOpacity: .85, radius: 8, weight: 3 }).bindPopup(label);
 }
 function show({ fit = true } = {}) {
-  $('#list').replaceChildren();
+  const list = $('#list');
+  list.replaceChildren();
   verifiedLayer.clearLayers();
-  say(banks.length ? `${banks.length} verified blood bank(s) listed.` : 'No verified blood banks listed yet.');
-  for (const b of banks) {
-    const card = add($('#list'), 'article', '', 'bank');
-    add(card, 'h3', b.name);
-    add(card, 'p', `${b.address}, ${b.city}`);
-    const call = add(card, 'a', `Call ${b.phone}`); call.href = `tel:${String(b.phone).replace(/[^0-9+]/g, '')}`;
-    add(card, 'span', ' · ');
-    const dir = add(card, 'a', 'Get directions'); dir.href = directions(b.lat, b.lng); dir.target = '_blank'; dir.rel = 'noopener';
-    pin(b.lat, b.lng, b.name, '#e11d3f').addTo(verifiedLayer);
+  say(banks.length ? `${banks.length} verified blood bank${banks.length === 1 ? '' : 's'} found` : 'No verified blood banks listed yet.');
+  if (!banks.length) {
+    const empty = add(list, 'div', '', 'bank-empty');
+    add(empty, 'div', '⌕', 'bank-empty-icon');
+    add(empty, 'h3', 'No blood banks listed yet');
+    add(empty, 'p', 'Verified blood bank listings will appear here when available.');
+    return;
   }
+  banks.forEach((b, index) => {
+    const card = add(list, 'article', '', 'bank-list-card');
+    card.style.setProperty('--card-index', index);
+    const top = add(card, 'div', '', 'bank-card-top');
+    add(top, 'span', 'VERIFIED LISTING', 'bank-verified');
+    add(top, 'span', String(index + 1).padStart(2, '0'), 'bank-card-number');
+    const identity = add(card, 'div', '', 'bank-card-identity');
+    add(identity, 'div', '✚', 'bank-card-symbol');
+    const nameBlock = add(identity, 'div', '', 'bank-card-name');
+    add(nameBlock, 'h3', b.name || 'Blood bank');
+    add(nameBlock, 'p', b.city || 'Location not specified');
+    const address = add(card, 'p', b.address || 'Address not provided', 'bank-card-address');
+    const actions = add(card, 'div', '', 'bank-card-actions');
+    if (b.phone) {
+      const call = add(actions, 'a', 'Call blood bank', 'bank-card-call');
+      call.href = `tel:${String(b.phone).replace(/[^0-9+]/g, '')}`;
+    } else {
+      add(actions, 'span', 'Phone not listed', 'bank-card-no-phone');
+    }
+    const dir = add(actions, 'a', 'Get directions ↗', 'bank-card-directions');
+    dir.href = directions(b.lat, b.lng); dir.target = '_blank'; dir.rel = 'noopener';
+    pin(b.lat, b.lng, b.name || 'Blood bank', '#e11d3f').addTo(verifiedLayer);
+  });
   if (fit && verifiedLayer.getLayers().length) map.fitBounds(verifiedLayer.getBounds(), { padding: [30,30], maxZoom: 13 });
 }
 async function findNearby(lat, lng) {
