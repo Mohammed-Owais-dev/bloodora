@@ -1,7 +1,79 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Security | Bloodora</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
+<title>Security Settings | BloodOra</title>\n<meta name="description" content="Manage your BloodOra account password and review practical account security guidance.">\n<meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/security.css?v=security-pro-20261218"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
 <header class="bar"><a class="logo" href="../index.html">Bloodora</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
-<main class="page"><h1>Security</h1><form class="card"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn">Update password</button></form><p id="msg" role="status"></p></main>
+<main class="security-page">
+  <section class="security-hero">
+    <div class="security-hero-copy">
+      <span class="security-eyebrow">ACCOUNT SETTINGS / SECURITY</span>
+      <h1>Protect your <span>BloodOra</span> account.</h1>
+      <p>Keep your account safer with a strong, unique password. You can update it here whenever you need to.</p>
+    </div>
+    <div class="security-hero-mark" aria-hidden="true">
+      <div class="security-shield"><svg viewBox="0 0 100 112"><path d="M50 5 88 20v29c0 26-15 44-38 57C27 93 12 75 12 49V20L50 5Z"/><path d="m32 55 12 12 25-27"/></svg></div>
+      <span>YOUR ACCOUNT<br>YOUR CONTROL</span>
+    </div>
+  </section>
+
+  <section class="security-overview" aria-label="Security information">
+    <article class="security-info-card">
+      <span class="security-info-icon">01</span>
+      <div><h2>Use a unique password</h2><p>Choose one you do not use on other websites.</p></div>
+    </article>
+    <article class="security-info-card">
+      <span class="security-info-icon">02</span>
+      <div><h2>Keep it private</h2><p>Never share your password or one-time codes.</p></div>
+    </article>
+    <article class="security-info-card">
+      <span class="security-info-icon">03</span>
+      <div><h2>Update when needed</h2><p>Change it if you think someone else may know it.</p></div>
+    </article>
+  </section>
+
+  <section class="security-main-grid">
+    <div class="security-section-intro">
+      <span class="security-eyebrow">PASSWORD & ACCESS</span>
+      <h2>Change your password</h2>
+      <p>Set a new password for signing in to BloodOra. Your current password is not displayed here.</p>
+      <div class="security-tip">
+        <span class="security-tip-symbol" aria-hidden="true">i</span>
+        <div><strong>A quick safety tip</strong><p>Avoid names, birthdays, phone numbers and passwords that are easy to guess.</p></div>
+      </div>
+    </div>
+
+    <form class="security-form" id="security-form" novalidate>
+      <div class="security-form-heading">
+        <div><span class="security-form-kicker">PASSWORD SETTINGS</span><h3>Create a new password</h3></div>
+        <span class="security-lock" aria-hidden="true">⌑</span>
+      </div>
+      <label class="security-field">New password
+        <div class="security-input-wrap"><input id="new-password" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter a new password"><button class="password-toggle" type="button" data-toggle="new-password" aria-label="Show new password">Show</button></div>
+      </label>
+      <div class="password-strength" aria-live="polite">
+        <div class="strength-track"><span id="strength-fill"></span></div>
+        <div class="strength-caption"><span>Password strength</span><strong id="strength-label">Not entered</strong></div>
+      </div>
+      <ul class="password-rules" aria-label="Password recommendations">
+        <li data-rule="length">At least 8 characters</li>
+        <li data-rule="upper">An uppercase letter</li>
+        <li data-rule="lower">A lowercase letter</li>
+        <li data-rule="number">A number</li>
+        <li data-rule="symbol">A symbol (recommended)</li>
+      </ul>
+      <label class="security-field">Confirm new password
+        <div class="security-input-wrap"><input id="confirm-password" name="confirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter the new password again"><button class="password-toggle" type="button" data-toggle="confirm-password" aria-label="Show confirmation password">Show</button></div>
+      </label>
+      <p class="security-match" id="password-match" aria-live="polite"></p>
+      <button class="btn security-submit" type="submit" id="security-submit">Update password <span aria-hidden="true">→</span></button>
+      <p class="security-status" id="msg" role="status" aria-live="polite"></p>
+      <p class="security-form-footnote">Your password is updated using BloodOra's secure sign-in service. Never share it with anyone.</p>
+    </form>
+  </section>
+
+  <section class="security-bottom">
+    <div><span class="security-eyebrow">STAY SAFE</span><h2>Small habits. Better account security.</h2></div>
+    <ul><li>Sign out when using a shared computer.</li><li>Do not reuse your BloodOra password elsewhere.</li><li>Be careful with unexpected links asking you to sign in.</li></ul>
+  </section>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="../js/config/supabase.js"></script><script src="../js/utils/helpers.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/pages/security.js"></script><script src="../js/components/effects.js"></script></body></html>
