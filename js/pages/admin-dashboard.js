@@ -98,7 +98,7 @@
         }
         groupSection.append(groupLegend,groupHelp,groupOptions);
         form.append(groupSection);
-        const note=el('p','The selected map location fills in latitude and longitude automatically.','admin-bank-help');
+        const note=el('p','Click the map or drag the pin to fill these coordinates, or enter latitude and longitude here to move the pin precisely.','admin-bank-help');
         const submit=el('button','Add blood bank','admin-action');submit.type='submit';
         form.append(note,submit);
         form.addEventListener('submit',async event=>{
