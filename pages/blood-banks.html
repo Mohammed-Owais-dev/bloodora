@@ -18,15 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
 <header class="bar"><a class="logo" href="../index.html">BloodOra</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
-<main class="page blood-bank-page">
-  <section class="bank-page-heading">
-    <div><span class="bank-eyebrow">FIND CARE NEAR YOU</span><h1>Blood banks</h1><p>Explore verified blood banks, check their contact details and get directions.</p></div>
-    <button class="btn bank-locate-btn" id="near" type="button"><span aria-hidden="true">⌖</span> Find near me</button>
-  </section>
-  <section class="bank-map-panel" aria-label="Blood bank map"><div class="bank-map-heading"><div><strong>Blood bank locations</strong><small>Verified listings are shown on the map</small></div><span class="map-key"><i></i> Verified</span></div><div id="map"></div></section>
-  <div class="bank-list-heading"><div><h2>Verified blood banks</h2><p id="msg" role="status">Loading blood banks…</p></div></div>
-  <div id="list" class="bank-list"></div>
-</main>
+<main class="page"><h1>Nearby blood banks</h1><button class="btn" id="near">Sort by my location</button><div id="map"></div><p id="msg" role="status"></p><div id="list"></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/services/inventory.js"></script><script src="../js/services/donors.js"></script><script src="../js/services/banks.js"></script><script src="../js/services/requests.js"></script><script src="../js/services/camps.js"></script><script src="../js/utils/validation.js"></script><script src="../js/utils/map.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/utils/helpers.js"></script>
 <script src="../js/pages/blood-banks.js"></script><script src="../js/components/effects.js"></script></body></html>
