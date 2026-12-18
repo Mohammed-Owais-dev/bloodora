@@ -111,3 +111,10 @@
 .admin-blood-group-card{padding:1.1rem;border:1px solid #f3c6cd;border-radius:16px;background:var(--paper)}
 .admin-blood-type{display:block;font:700 1.8rem Sora,system-ui,sans-serif;color:var(--red);margin-bottom:.65rem}
 .admin-blood-group-counts{display:grid;gap:.35rem;color:var(--ink);font-size:.88rem}
+
+.admin-bank-blood-groups{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.65rem}
+.admin-bank-groups-label{font-size:.82rem;font-weight:800;color:var(--ink)}
+.admin-bank-group-chip{display:inline-flex;align-items:center;padding:.32rem .62rem;border-radius:999px;font-size:.76rem;font-weight:800;border:1px solid transparent}
+.admin-bank-group-chip.is-available{background:#e7f8ee;color:#176b3a;border-color:#b8e7ca}
+.admin-bank-group-chip.is-unavailable{background:#fff0e8;color:#9a421d;border-color:#f4c8b3}
+.admin-bank-no-groups{font-size:.8rem;color:#806b70}
