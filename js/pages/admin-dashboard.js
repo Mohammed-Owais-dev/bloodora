@@ -86,6 +86,19 @@
           if(name==='phone'){input.maxLength=20;}
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
+        const groupSection=el('fieldset',null,'admin-bank-groups-fieldset');
+        const groupLegend=el('legend','Blood groups available at this bank');
+        const groupHelp=el('p','Select every blood group this bank currently has in stock.','admin-bank-help');
+        const groupOptions=el('div',null,'admin-bank-group-options');
+        const selectedGroups=[];
+        for(const group of ['A+','A-','B+','B-','AB+','AB-','O+','O-']){
+          const label=el('label',null,'admin-bank-group-option');
+          const checkbox=el('input');checkbox.type='checkbox';checkbox.name='blood_groups';checkbox.value=group;
+          const text=el('span',group);
+          label.append(checkbox,text);groupOptions.append(label);selectedGroups.push(checkbox);
+        }
+        groupSection.append(groupLegend,groupHelp,groupOptions);
+        form.append(groupSection);
         const note=el('p','The selected map location fills in latitude and longitude automatically.','admin-bank-help');
         const submit=el('button','Add blood bank','admin-action');submit.type='submit';
         form.append(note,submit);
@@ -95,17 +108,27 @@
           const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
           const lat=Number(values.lat),lng=Number(values.lng);
           if(!values.lat||!values.lng||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Please click the map to choose the blood bank location.');return;}
+          const bloodGroups=selectedGroups.filter(input=>input.checked).map(input=>input.value);
+          if(!bloodGroups.length){message('Select at least one blood group available at this bank.');return;}
           submit.disabled=true;message('Adding blood bank…');
           try{
             const result=await db.from('blood_banks').insert({
               name:values.name,city:values.city,address:values.address,phone:values.phone,
               lat,lng,verified:false
-            });
+            }).select('id').single();
             if(result.error){message('Could not add blood bank: '+result.error.message);return;}
+            const stockResult=await db.from('inventory').upsert(
+              bloodGroups.map(blood_group=>({bank_id:result.data.id,blood_group,available:true})),
+              {onConflict:'bank_id,blood_group'}
+            );
             form.reset();
             await load();
             active='Banks';render();
-            message('Blood bank added successfully. Verify it from the Banks list to make it public.');
+            if(stockResult.error){
+              message('Blood bank added, but its blood groups could not be saved: '+stockResult.error.message);
+            }else{
+              message('Blood bank added with '+bloodGroups.join(', ')+' marked available. Verify it from the Banks list to make it public.');
+            }
           }catch(error){message('Could not add blood bank: '+error.message);}
           finally{submit.disabled=false;}
         });
