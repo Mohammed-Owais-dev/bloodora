@@ -229,3 +229,16 @@
   .admin-bank-groups-fieldset{padding:.85rem}
   .admin-bank-group-option{font-size:1rem}
 }
+
+
+/* Editable coordinates for precise bank placement */
+.admin-bank-coordinate-field input{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-variant-numeric:tabular-nums;
+  border-color:#dfabb5;
+  background:#fff;
+}
+.admin-bank-coordinate-field input:focus{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px #e11d3f18;
+}
