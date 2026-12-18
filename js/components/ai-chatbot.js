@@ -13,7 +13,7 @@
     </button>
     <section class="boa-panel" aria-label="BloodOra AI chat" aria-hidden="true">
       <header class="boa-header">
-        <div class="boa-brand"><span class="boa-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span><span><strong>BloodOra AI</strong><small><i></i> AI assistant</small></span></div>
+        <div class="boa-brand"><span class="boa-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span><span><strong>BloodOra AI</strong></span></div>
         <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-minimize" aria-label="Minimize chat">−</button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
       </header>
       <div class="boa-messages" role="log" aria-live="polite">
@@ -71,58 +71,25 @@
   }
 
   function renderMarkdown(container, markdown) {
-    // Clean common escaped Markdown and encoded line breaks returned by the AI API.
     const cleaned = String(markdown)
-      .replace(/\\\\\\*\\\\\\*\\*/g, '**')
-      .replace(/\\\\\\*/g, '*')
-      .replace(/&#x0*a;/gi, '\\n')
+      .replace(/&#x0*a;|&#10;|&#13;/gi, '\n')
       .replace(/&#x0*d;/gi, '')
-      .replace(/&#10;|&#13;/gi, '\\n')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>');
-    const lines = cleaned.replace(/\\r\\n?/g, '\\n').split('\\n');
-    let paragraph = [];
-    let list = null;
-    const flushParagraph = () => {
-      if (!paragraph.length) return;
-      const p = document.createElement('p');
-      appendInlineMarkdown(p, paragraph.join(' '));
-      container.append(p);
-      paragraph = [];
-    };
-    const closeList = () => {
-      if (list) { container.append(list); list = null; }
-    };
-
+      .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
+      .replace(/\\([*_#])/g, '$1')
+      .replace(/\\\*{2,}/g, '**').replace(/\*{3,}/g, '**');
+    const lines = cleaned.replace(/\r\n?/g, '\n').split('\n');
+    let paragraph = [], list = null;
+    const flush = () => { if (!paragraph.length) return; const p=document.createElement('p'); appendInlineMarkdown(p,paragraph.join(' ')); container.append(p); paragraph=[]; };
+    const closeList = () => { if(list){container.append(list);list=null;} };
     for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed) { flushParagraph(); closeList(); continue; }
-      const heading = trimmed.match(/^(#{1,3})\\s+(.+)$/);
-      const bullet = trimmed.match(/^[-*+]\\s+(.+)$/);
-      const numbered = trimmed.match(/^\\d+[.)]\\s+(.+)$/);
-      if (heading) {
-        flushParagraph(); closeList();
-        const h = document.createElement('h' + Math.min(heading[1].length + 2, 4));
-        appendInlineMarkdown(h, heading[2]);
-        container.append(h);
-      } else if (bullet || numbered) {
-        flushParagraph();
-        const kind = bullet ? 'ul' : 'ol';
-        if (!list || list.tagName.toLowerCase() !== kind) { closeList(); list = document.createElement(kind); }
-        const li = document.createElement('li');
-        appendInlineMarkdown(li, (bullet || numbered)[1]);
-        list.append(li);
-      } else {
-        closeList();
-        paragraph.push(trimmed);
-      }
+      const t=line.trim(); if(!t){flush();closeList();continue;}
+      const h=t.match(/^(#{1,3})\s+(.+)$/), bullet=t.match(/^[-*+]\s+(.+)$/), numbered=t.match(/^\d+[.)]\s+(.+)$/);
+      if(h){flush();closeList();const el=document.createElement(h[1].length===1?'h3':'h4');appendInlineMarkdown(el,h[2]);container.append(el);}
+      else if(bullet||numbered){flush();const tag=bullet?'ul':'ol';if(!list||list.tagName.toLowerCase()!==tag){closeList();list=document.createElement(tag);}const li=document.createElement('li');appendInlineMarkdown(li,(bullet||numbered)[1]);list.append(li);}
+      else {closeList();paragraph.push(t);}
     }
-    flushParagraph();
-    closeList();
+    flush();closeList();
   }
-
   function addMessage(text, type) {
     const item = document.createElement('div');
     item.className = 'boa-message ' + (type === 'user' ? 'boa-user' : 'boa-bot');
