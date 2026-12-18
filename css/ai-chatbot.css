@@ -32,3 +32,13 @@
 @keyframes boa-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){#bloodora-ai-widget .boa-launcher{right:16px;bottom:16px;width:56px;height:56px}#bloodora-ai-widget .boa-panel{right:10px;bottom:82px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 100px));min-height:320px;border-radius:19px}}
 @media(prefers-reduced-motion:reduce){#bloodora-ai-widget .boa-panel.boa-open{animation:none}#bloodora-ai-widget .boa-launcher{transition:none}}
+
+#bloodora-ai-widget .boa-actions .boa-maximize{display:grid;place-items:center;font-size:0}
+#bloodora-ai-widget .boa-actions .boa-maximize svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bloodora-ai-widget.boa-full-page{position:fixed;inset:0;background:#fff7f8;z-index:2147483000}
+#bloodora-ai-widget.boa-full-page .boa-launcher{display:none}
+#bloodora-ai-widget.boa-full-page .boa-panel{display:flex;position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
+#bloodora-ai-widget.boa-full-page .boa-header{padding:18px max(20px,calc((100vw - 1000px)/2))}
+#bloodora-ai-widget.boa-full-page .boa-messages{width:100%;max-width:1000px;margin:0 auto;padding:28px 24px}
+#bloodora-ai-widget.boa-full-page .boa-form{width:100%;max-width:1000px;margin:0 auto;padding:14px 24px}
+#bloodora-ai-widget.boa-full-page .boa-note{padding-bottom:16px}
