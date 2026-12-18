@@ -1,9 +1,34 @@
-.admin-shell{max-width:1200px;margin:2rem auto;padding:0 1rem}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.admin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}.admin-stat,.admin-panel{border:1px solid #d8dce5;border-radius:16px;padding:1.2rem;background:var(--surface,#fff);color:var(--text,#182338)}.admin-stat strong{display:block;font-size:2rem;color:#b91c40}.admin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.admin-tabs button,.admin-action{border:1px solid #d0d5dd;border-radius:10px;padding:.6rem .9rem;cursor:pointer;background:transparent;color:inherit}.admin-tabs button[aria-selected=true],.admin-action{background:#b91c40;color:white;border-color:#b91c40}.admin-record{padding:1rem 0;border-bottom:1px solid #d8dce5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.admin-record p{margin:.3rem 0}.admin-actions{display:flex;gap:.5rem;flex-wrap:wrap}.admin-panel [hidden],.admin-shell [hidden]{display:none!important}@media(prefers-color-scheme:dark){.admin-stat,.admin-panel{background:#192334;color:#f1f5f9;border-color:#39465a}.admin-stat strong{color:#fb7185}}
-.admin-bank-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.1rem;margin:1rem 0 1.5rem;border:1px solid #e4aab5;border-radius:14px;background:rgba(185,28,64,.035)}
-.admin-bank-field{display:grid;gap:.4rem;font-weight:700;font-size:.92rem}
-.admin-bank-field input{width:100%;min-width:0;min-height:44px;padding:.7rem .8rem;border:1px solid #cbd1dc;border-radius:9px;background:var(--surface,#fff);color:var(--text,#182338);font:inherit}
-.admin-bank-field input:focus{outline:2px solid #b91c40;outline-offset:1px}
-.admin-bank-help{grid-column:1/-1;margin:0;font-size:.88rem;line-height:1.5;color:var(--muted,#667085)}
-.admin-bank-form button{justify-self:start;min-height:44px}
+/* Admin dashboard — use the same BloodOra palette, typography and surfaces as the public pages. */
+.admin-shell{width:min(1200px,100%);margin:2rem auto;padding:0 1.25rem;color:var(--ink)}
+.admin-shell h1{font-size:clamp(2rem,4vw,3rem);color:var(--wine)}
+.admin-shell h2{font-size:clamp(1.45rem,3vw,2rem);color:var(--wine)}
+.admin-shell p{color:var(--ink)}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.admin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}
+.admin-stat,.admin-panel{border:1px solid #f3c6cd;border-radius:20px;padding:1.25rem;background:#fff;color:var(--ink);box-shadow:0 10px 30px #5a071614}
+.admin-stat strong{display:block;font-size:2rem;color:var(--red)}
+.admin-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.admin-tabs button,.admin-action{min-height:44px;border:1px solid #f3c6cd;border-radius:12px;padding:.65rem 1rem;cursor:pointer;background:#fff;color:var(--wine);font:700 .95rem Manrope,system-ui,sans-serif;transition:background .2s,color .2s,transform .2s}
+.admin-tabs button:hover,.admin-action:hover{background:var(--rose);transform:translateY(-1px)}
+.admin-tabs button[aria-selected=true],.admin-action{background:linear-gradient(110deg,var(--red),#ff4d5e);color:#fff;border-color:var(--red)}
+.admin-record{padding:1rem 0;border-bottom:1px solid #f3c6cd;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.admin-record:last-child{border-bottom:0}
+.admin-record p{margin:.3rem 0}
+.admin-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.admin-panel [hidden],.admin-shell [hidden]{display:none!important}
+.admin-bank-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.25rem;margin:1rem 0 1.5rem;border:1px solid #f3c6cd;border-radius:18px;background:var(--paper)}
+.admin-bank-field{display:grid;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--wine)}
+.admin-bank-field input{width:100%;min-width:0;min-height:46px;padding:.7rem .85rem;border:1px solid #e8b8c1;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.admin-bank-field input:focus{outline:3px solid #ffb3bd;outline-offset:1px;border-color:var(--red)}
+.admin-bank-help{grid-column:1/-1;margin:0;font-size:.88rem;line-height:1.5;color:#76515a}
+.admin-bank-form button{justify-self:start;min-height:46px}
 .admin-bank-form button:disabled{opacity:.6;cursor:wait}
-@media(max-width:600px){.admin-bank-form{grid-template-columns:minmax(0,1fr)}.admin-bank-help{grid-column:1}}
+#msg{padding:.7rem 0;color:var(--wine)}
+@media(max-width:600px){
+ .admin-shell{margin:1.25rem auto;padding:0 1rem}
+ .admin-bank-form{grid-template-columns:minmax(0,1fr);padding:1rem}
+ .admin-bank-help{grid-column:1}
+ .admin-panel{padding:1rem}
+ .admin-record{align-items:flex-start}
+ .admin-actions{width:100%}
+}
