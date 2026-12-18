@@ -269,3 +269,16 @@
 .admin-camp-record-details p{margin:.35rem 0;color:#765f65}
 .admin-camp-record-details span{font-size:.82rem;color:#a20d2c;font-weight:800}
 @media(max-width:620px){.admin-camp-form{grid-template-columns:1fr;padding:1rem}.admin-camp-form button{grid-column:1}.admin-camp-record{padding:.85rem}}
+
+/* Camp location picker */
+.admin-camp-map-wrap{grid-column:1/-1;display:grid;gap:.55rem;min-width:0}
+.admin-camp-map-title{color:var(--wine);font-size:1rem}
+.admin-camp-map-help{margin:0;color:#76515a;font-size:.86rem;line-height:1.5}
+.admin-camp-map-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+.admin-camp-map-search input{min-width:0;min-height:44px;padding:.65rem .8rem;border:1px solid #e8c2c9;border-radius:10px;font:inherit}
+.admin-camp-map{height:300px;width:100%;border:1px solid #f0c4cc;border-radius:14px;overflow:hidden;z-index:0}
+.admin-camp-map-results{display:grid;gap:.35rem}
+.admin-camp-map-result{padding:.65rem .8rem;text-align:left;border:1px solid #f0c4cc;border-radius:10px;background:#fff;color:var(--wine);cursor:pointer}
+.admin-camp-coordinate input{font-family:ui-monospace,monospace}
+.admin-camp-map-link{display:inline-block;margin-top:.5rem;color:var(--red);font-weight:800;text-decoration:none}
+@media(max-width:620px){.admin-camp-map{height:250px}.admin-camp-map-search{grid-template-columns:1fr}}
