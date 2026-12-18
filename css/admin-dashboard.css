@@ -282,3 +282,12 @@
 .admin-camp-coordinate input{font-family:ui-monospace,monospace}
 .admin-camp-map-link{display:inline-block;margin-top:.5rem;color:var(--red);font-weight:800;text-decoration:none}
 @media(max-width:620px){.admin-camp-map{height:250px}.admin-camp-map-search{grid-template-columns:1fr}}
+
+
+/* Bank add/edit actions */
+.admin-bank-form .admin-bank-cancel{background:#fff;color:var(--wine);border-color:#e5b8c2}
+.admin-bank-form .admin-bank-cancel:hover{background:#fff0f3;color:var(--wine)}
+.admin-bank-form> .admin-bank-help{padding:.8rem 1rem;border:1px solid #f0d5da;border-radius:12px;background:#fff;color:#76515a}
+.admin-bank-form>button{justify-self:start}
+.admin-record .admin-actions{align-items:center}
+@media(max-width:600px){.admin-bank-form>button{width:100%}}
