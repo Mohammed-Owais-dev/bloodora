@@ -52,17 +52,27 @@
           ['lat','Latitude','number','e.g. 16.1875'],
           ['lng','Longitude','number','e.g. 81.1389']
         ];
+        const mapWrap=el('div',null,'admin-bank-map-wrap');
+        const mapHeading=el('strong','Choose the bank location on the map','admin-bank-map-title');
+        const mapHelp=el('p','Click anywhere on the map to place the pin, or drag the pin to adjust it.','admin-bank-help');
+        const mapCanvas=el('div',null,'admin-bank-map');
+        mapCanvas.id='admin-bank-location-map';
+        const mapActions=el('div',null,'admin-bank-map-actions');
+        const locate=el('button','Use my current location','admin-action');locate.type='button';
+        mapActions.append(locate);
+        mapWrap.append(mapHeading,mapHelp,mapCanvas,mapActions);
+        form.append(mapWrap);
         const inputs={};
         for(const [name,labelText,type,placeholder] of fields){
           const wrap=el('label',null,'admin-bank-field');
           wrap.append(el('span',labelText));
           const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
-          if(name==='lat'){input.step='any';input.min='-90';input.max='90';}
-          if(name==='lng'){input.step='any';input.min='-180';input.max='180';}
+          if(name==='lat'){input.step='any';input.min='-90';input.max='90';input.readOnly=true;}
+          if(name==='lng'){input.step='any';input.min='-180';input.max='180';input.readOnly=true;}
           if(name==='phone'){input.maxLength=20;}
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
-        const note=el('p','Latitude and longitude are required to place the bank on the BloodOra map. You can get them from Google Maps by right-clicking the exact location.','admin-bank-help');
+        const note=el('p','The selected map location fills in latitude and longitude automatically.','admin-bank-help');
         const submit=el('button','Add blood bank','admin-action');submit.type='submit';
         form.append(note,submit);
         form.addEventListener('submit',async event=>{
@@ -86,6 +96,31 @@
           finally{submit.disabled=false;}
         });
         panel.append(form);
+        if(window.L){
+          const locationMap=L.map(mapCanvas).setView([20.5937,78.9629],5);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(locationMap);
+          let selectedMarker=null;
+          const setPoint=(latlng)=>{
+            inputs.lat.value=latlng.lat.toFixed(7);
+            inputs.lng.value=latlng.lng.toFixed(7);
+            if(!selectedMarker) selectedMarker=L.marker(latlng,{draggable:true}).addTo(locationMap);
+            else selectedMarker.setLatLng(latlng);
+            selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
+          };
+          locationMap.on('click',event=>setPoint(event.latlng));
+          locate.addEventListener('click',()=>{
+            if(!navigator.geolocation){message('Location is not supported by this browser.');return;}
+            message('Getting your current location…');
+            navigator.geolocation.getCurrentPosition(({coords})=>{
+              const point=L.latLng(coords.latitude,coords.longitude);
+              locationMap.setView(point,16);setPoint(point);message('Current location selected. Adjust the pin if needed.');
+            },()=>message('Could not get your location. Allow location access in your browser.'),{enableHighAccuracy:true,timeout:12000});
+          });
+          setTimeout(()=>locationMap.invalidateSize(),100);
+        }else{
+          mapCanvas.textContent='Map could not load. Please refresh the page.';
+          locate.disabled=true;
+        }
       }
       if(!data[active].length) panel.append(el('p','No records available.'));
       for(const r of data[active]){
