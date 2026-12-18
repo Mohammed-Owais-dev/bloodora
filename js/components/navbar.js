@@ -9,7 +9,6 @@
   const homeUrl = base + 'index.html';
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
-  // Public navigation is built first and never depends on authentication.
   const publicLinks = [
     { href: homeUrl, label: 'Home', page: 'index.html' },
     { href: pageUrl('find-blood.html'), label: 'Find blood', page: 'find-blood.html' },
@@ -39,12 +38,12 @@
 
   document.body.classList.add('page-' + currentPage.replace('.html', ''));
 
-  // The public links above remain usable if Supabase is unavailable or the
-  // visitor is signed out. Authentication only adds account-specific controls.
   (async () => {
     let session = null;
     try {
-      if (!window.db?.auth?.getSession) return;
+      // config/supabase.js declares db as a top-level const. It is available
+      // to classic scripts as a global lexical binding, but not window.db.
+      if (typeof db === 'undefined' || !db?.auth?.getSession) return;
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
       session = data?.session || null;
@@ -56,11 +55,6 @@
     if (!session) return;
 
     nav.querySelector('#public-login-link')?.remove();
-    const donate = [...nav.querySelectorAll('a')].find(a => a.textContent === 'Donate');
-    if (donate) {
-      donate.href = pageUrl('account.html') + '#donor';
-      donate.textContent = 'Donate';
-    }
 
     const profile = document.createElement('div');
     profile.className = 'profile-menu';
@@ -93,7 +87,8 @@
       logout.disabled = true;
       logout.textContent = 'Logging out…';
       try {
-        await db.auth.signOut({ scope: 'local' });
+        const { error } = await db.auth.signOut({ scope: 'local' });
+        if (error) throw error;
       } catch (error) {
         console.warn('Local sign-out:', error?.message || error);
       } finally {
