@@ -22,6 +22,13 @@
       const results = await Promise.all(Object.entries(queries).map(async ([k,q])=>[k,await q]));
       const errors=[];
       for(const [k,r] of results){data[k]=r.data || []; if(r.error) errors.push(k+': '+r.error.message);}
+      const groups=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+      data['Blood Groups']=groups.map(group=>({
+        blood_group:group,
+        donors:data.Donors.filter(d=>String(d.blood_group||'').toUpperCase()===group).length,
+        stockEntries:data.Inventory.filter(i=>String(i.blood_group||'').toUpperCase()===group).length,
+        availableEntries:data.Inventory.filter(i=>String(i.blood_group||'').toUpperCase()===group&&i.available).length
+      })).filter(item=>item.donors||item.stockEntries);
       render();
       message(errors.length ? errors.join(' | ') : 'Dashboard updated. Counts reflect loaded records.');
     }
@@ -152,6 +159,20 @@
           mapCanvas.textContent='Map could not load. Please refresh the page.';
           locate.disabled=true;
         }
+      }
+      if(active==='Blood Groups'){
+        panel.append(el('p','Blood groups found in registered donors and bank inventory. Counts are based on the records currently loaded.'));
+        if(!data[active].length) panel.append(el('p','No blood groups are recorded yet.'));
+        const grid=el('div',null,'admin-blood-group-grid');
+        for(const item of data[active]){
+          const card=el('article',null,'admin-blood-group-card');
+          card.append(el('strong',item.blood_group,'admin-blood-type'));
+          const counts=el('div',null,'admin-blood-group-counts');
+          counts.append(el('span',item.donors+' registered donors'),el('span',item.stockEntries+' bank stock entries'),el('span',item.availableEntries+' available entries'));
+          card.append(counts);grid.append(card);
+        }
+        panel.append(grid);
+        return;
       }
       if(!data[active].length) panel.append(el('p','No records available.'));
       for(const r of data[active]){
