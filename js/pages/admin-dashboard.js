@@ -64,11 +64,13 @@
         form.append(mapWrap);
         const inputs={};
         for(const [name,labelText,type,placeholder] of fields){
+          if(name==='lat'||name==='lng'){
+            const input=el('input');input.name=name;input.type='hidden';inputs[name]=input;form.append(input);
+            continue;
+          }
           const wrap=el('label',null,'admin-bank-field');
           wrap.append(el('span',labelText));
           const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
-          if(name==='lat'){input.step='any';input.min='-90';input.max='90';input.readOnly=true;}
-          if(name==='lng'){input.step='any';input.min='-180';input.max='180';input.readOnly=true;}
           if(name==='phone'){input.maxLength=20;}
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
@@ -80,7 +82,7 @@
           if(!form.reportValidity())return;
           const values=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
           const lat=Number(values.lat),lng=Number(values.lng);
-          if(!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Enter valid latitude and longitude values.');return;}
+          if(!values.lat||!values.lng||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Please click the map to choose the blood bank location.');return;}
           submit.disabled=true;message('Adding blood bank…');
           try{
             const result=await db.from('blood_banks').insert({
