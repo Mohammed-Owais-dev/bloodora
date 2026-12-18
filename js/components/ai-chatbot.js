@@ -9,12 +9,12 @@
   root.id = 'bloodora-ai-widget';
   root.innerHTML = `
     <button class="boa-launcher" type="button" aria-label="Open BloodOra AI chat" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v1h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h1V9Z"/><path d="M12 3V2M9 14h.01M15 14h.01M9 17h6"/></svg>
     </button>
     <section class="boa-panel" aria-label="BloodOra AI chat" aria-hidden="true">
       <header class="boa-header">
         <div class="boa-brand"><span class="boa-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span><span><strong>BloodOra AI</strong><small><i></i> AI assistant</small></span></div>
-        <div class="boa-actions"><button type="button" class="boa-minimize" aria-label="Minimize chat">−</button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
+        <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-minimize" aria-label="Minimize chat">−</button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
       </header>
       <div class="boa-messages" role="log" aria-live="polite">
         <div class="boa-message boa-bot">Hello! I'm BloodOra AI. How can I help you today?</div>
@@ -33,6 +33,10 @@
   const launcher = root.querySelector('.boa-launcher');
   const close = root.querySelector('.boa-close');
   const minimize = root.querySelector('.boa-minimize');
+  const maximize = root.querySelector('.boa-maximize');
+  const fullPage = new URLSearchParams(window.location.search).get('full') === '1';
+  if (fullPage) { root.classList.add('boa-full-page'); panel.classList.add('boa-open'); panel.setAttribute('aria-hidden', 'false'); launcher.classList.add('boa-hidden'); }
+  maximize.addEventListener('click', () => { window.location.href = (window.location.pathname.includes('/pages/') ? 'ai-chat.html' : 'pages/ai-chat.html'); });
   const form = root.querySelector('.boa-form');
   const input = root.querySelector('#boa-input');
   const messages = root.querySelector('.boa-messages');
