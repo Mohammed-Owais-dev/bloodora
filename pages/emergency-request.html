@@ -27,19 +27,30 @@
     <section class="emergency-form-card">
       <div class="emergency-section-heading"><span class="emergency-step">01</span><div><h2>Blood requirement</h2><p>Enter the details exactly as confirmed by the hospital.</p></div></div>
       <form id="blood-request-form" class="emergency-form" novalidate>
-        <label class="emergency-field"><span>Blood group needed</span><select name="group" required><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></label>
-        <label class="emergency-field"><span>Units required</span><input name="units" type="number" required min="1" max="20" step="1" inputmode="numeric" placeholder="Enter number of units"></label>
-        <div class="emergency-divider"></div>
-        <div class="emergency-section-heading"><span class="emergency-step">02</span><div><h2>Hospital details</h2><p>Where is the patient receiving treatment?</p></div></div>
-        <label class="emergency-field"><span>Hospital name</span><input name="hospital" type="text" required maxlength="120" autocomplete="organization" placeholder="Enter hospital name"></label>
-        <label class="emergency-field"><span>City</span><input name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Enter city"></label>
-        <div class="emergency-divider"></div>
-        <div class="emergency-section-heading"><span class="emergency-step">03</span><div><h2>Contact person</h2><p>Use a phone number the hospital or donor coordinator can reach.</p></div></div>
-        <label class="emergency-field"><span>Contact phone</span><input name="contact" type="tel" required minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210"></label>
+        <section class="emergency-form-section">
+          <div class="emergency-section-heading"><span class="emergency-step">01</span><div><h2>Blood requirement</h2><p>Choose the required blood group and quantity.</p></div></div>
+          <div class="emergency-fields-grid">
+            <label class="emergency-field"><span>Blood group needed</span><select name="group" required><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></label>
+            <label class="emergency-field"><span>Units required</span><input name="units" type="number" required min="1" max="20" step="1" inputmode="numeric" placeholder="Enter number of units"></label>
+          </div>
+        </section>
+        <section class="emergency-form-section">
+          <div class="emergency-section-heading"><span class="emergency-step">02</span><div><h2>Hospital details</h2><p>Where is the patient receiving treatment?</p></div></div>
+          <div class="emergency-fields-grid">
+            <label class="emergency-field"><span>Hospital name</span><input name="hospital" type="text" required maxlength="120" autocomplete="organization" placeholder="Enter hospital name"></label>
+            <label class="emergency-field"><span>City</span><input name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Enter city"></label>
+          </div>
+        </section>
+        <section class="emergency-form-section">
+          <div class="emergency-section-heading"><span class="emergency-step">03</span><div><h2>Contact person</h2><p>Provide a reachable contact number for coordination.</p></div></div>
+          <div class="emergency-fields-grid">
+            <label class="emergency-field emergency-field-wide"><span>Contact phone</span><input name="contact" type="tel" required minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210"></label>
+          </div>
+        </section>
         <p class="emergency-privacy">Your request details are used to coordinate this blood request. Avoid entering unnecessary personal or medical information.</p>
         <label class="emergency-consent"><input name="confirm" type="checkbox" required><span>I confirm these details were provided or verified by the treating hospital.</span></label>
         <button class="btn emergency-submit" type="submit">Submit blood request <span aria-hidden="true">→</span></button>
-      </form>
+      </form>/form>
       <p id="msg" class="emergency-message" role="status" aria-live="polite"></p>
     </section>
     <aside class="emergency-side">
