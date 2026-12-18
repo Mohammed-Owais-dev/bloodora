@@ -34,9 +34,13 @@
       'Message:',
       values.get('message').trim()
     ].join('\n');
+    const recipient = 'bloodora.admin@gmail.com';
+    const emailSubject = String(values.get('subject')).trim() || 'BloodOra support message';
+    const mailto = 'mailto:' + recipient + '?subject=' + encodeURIComponent(emailSubject) + '&body=' + encodeURIComponent(prepared);
     output.value = prepared;
     preview.hidden = false;
-    status.textContent = 'Your message has been prepared. Copy it below to share it.';
+    status.textContent = 'Opening your email app with the message filled in. Please review and press Send there.';
+    window.location.href = mailto;
     preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
