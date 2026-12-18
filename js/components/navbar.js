@@ -3,7 +3,7 @@
   const menu = document.querySelector('.menu');
   if (!nav) return;
 
-  const inPages = /\\/pages\\//.test(window.location.pathname);
+  const inPages = window.location.pathname.split('/').includes('pages');
   const base = inPages ? '../' : '';
   const pageUrl = (page) => base + 'pages/' + page;
   const homeUrl = base + 'index.html';
