@@ -118,3 +118,12 @@
 .admin-bank-group-chip.is-available{background:#e7f8ee;color:#176b3a;border-color:#b8e7ca}
 .admin-bank-group-chip.is-unavailable{background:#fff0e8;color:#9a421d;border-color:#f4c8b3}
 .admin-bank-no-groups{font-size:.8rem;color:#806b70}
+
+.admin-bank-groups-fieldset{grid-column:1/-1;min-width:0;margin:0;padding:1rem;border:1px solid #e8b8c1;border-radius:14px;background:#fff}
+.admin-bank-groups-fieldset legend{padding:0 .35rem;color:var(--wine);font-weight:800}
+.admin-bank-groups-fieldset .admin-bank-help{margin:.1rem 0 .75rem}
+.admin-bank-group-options{display:flex;flex-wrap:wrap;gap:.55rem}
+.admin-bank-group-option{display:inline-flex;align-items:center;gap:.4rem;min-width:68px;padding:.55rem .7rem;border:1px solid #e8b8c1;border-radius:10px;background:var(--paper);color:var(--wine);font-weight:800;cursor:pointer}
+.admin-bank-group-option:has(input:checked){background:#e7f8ee;border-color:#73c995;color:#176b3a}
+.admin-bank-group-option input{accent-color:var(--red);width:16px;height:16px}
+@media(max-width:600px){.admin-bank-groups-fieldset{grid-column:1}}
