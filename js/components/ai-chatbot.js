@@ -17,7 +17,17 @@
         <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-minimize" aria-label="Minimize chat">−</button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
       </header>
       <div class="boa-messages" role="log" aria-live="polite">
-        <div class="boa-message boa-bot">Hello! I'm BloodOra AI. How can I help you today?</div>
+        <section class="boa-welcome">
+          <div class="boa-welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5C20 14 10 22 10 31a14 14 0 0 0 28 0C38 22 28 14 24 5Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></div>
+          <span class="boa-eyebrow">BLOODORA AI • HERE TO HELP</span>
+          <h1>How can I help you today?</h1>
+          <p>Ask about blood donation, blood groups, or finding blood banks near you.</p>
+          <div class="boa-suggestions">
+            <button type="button" data-prompt="How can I find blood banks near me?">Find nearby blood banks <span>↗</span></button>
+            <button type="button" data-prompt="What should I know before donating blood?">Before donating blood <span>↗</span></button>
+            <button type="button" data-prompt="Explain the different blood groups.">Learn about blood groups <span>↗</span></button>
+          </div>
+        </section>
       </div>
       <div class="boa-status" aria-live="polite"></div>
       <form class="boa-form">
@@ -42,6 +52,11 @@
   const messages = root.querySelector('.boa-messages');
   const status = root.querySelector('.boa-status');
   const send = form.querySelector('button');
+  const welcome = root.querySelector('.boa-welcome');
+  root.querySelectorAll('[data-prompt]').forEach(button => button.addEventListener('click', () => {
+    input.value = button.dataset.prompt;
+    form.requestSubmit();
+  }));
 
   function setOpen(open) {
     panel.classList.toggle('boa-open', open);
@@ -174,6 +189,7 @@
     if (!message || busy) return;
 
     busy = true;
+    welcome?.remove();
     input.value = '';
     input.disabled = true;
     send.disabled = true;
