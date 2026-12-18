@@ -43,7 +43,7 @@ document.querySelector('#next').addEventListener('click',async()=>{
  finally{submitting=false;button.disabled=false;}
 });
 document.querySelector('#back').addEventListener('click',()=>{if(step>1)show(step===6?4:step-1);});
-document.querySelector('#resend-email').addEventListener('click',sendEmailOtp);
+document.querySelector('#resend-email').addEventListener('click',event=>{event.preventDefault();sendEmailOtp();});
 
 document.querySelector('#google-signup').addEventListener('click',async()=>{const b=document.querySelector('#google-signup');b.disabled=true;msg.textContent='Opening Google sign-in…';try{saveDraft();const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('google-callback.html',location.href).href}});if(error)throw error;}catch(e){msg.textContent=e.message||'Google sign-in failed.';b.disabled=false;}});
 form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
