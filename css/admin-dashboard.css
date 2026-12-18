@@ -39,3 +39,12 @@
 .admin-bank-map-actions{display:flex;gap:.6rem;flex-wrap:wrap}
 .admin-bank-field input[readonly]{background:#fffafb;cursor:default}
 @media(max-width:600px){.admin-bank-map{height:300px}}
+
+.admin-bank-map-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+.admin-bank-map-search input{width:100%;min-width:0;min-height:46px;padding:.7rem .85rem;border:1px solid #e8b8c1;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.admin-bank-map-search input:focus{outline:3px solid #ffb3bd;outline-offset:1px;border-color:var(--red)}
+.admin-bank-search-results{display:grid;gap:.35rem}
+.admin-bank-search-result{width:100%;padding:.65rem .8rem;text-align:left;border:1px solid #f3c6cd;border-radius:10px;background:#fff;color:var(--wine);font:500 .88rem Manrope,system-ui,sans-serif;cursor:pointer}
+.admin-bank-search-result:hover{background:var(--rose)}
+.admin-bank-map-search button:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.admin-bank-map-search{grid-template-columns:minmax(0,1fr)}}
