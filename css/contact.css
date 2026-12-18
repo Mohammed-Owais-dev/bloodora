@@ -27,8 +27,6 @@
 .field-wide{grid-column:1/-1}.contact-counter{display:block;text-align:right;font-weight:500}
 .contact-form-actions{display:flex;align-items:center;gap:1rem;margin-top:1.3rem}.contact-form-actions .btn{border:0}.contact-reset{border:0;background:none;color:#7a4c56;font:700 .9rem Manrope;cursor:pointer}
 .contact-form-status{min-height:1.3rem;margin:.8rem 0 0;color:#9c1731;font-size:.85rem}
-.contact-message-preview{display:grid;gap:.8rem;margin-top:1rem;padding:1rem;border-radius:14px;background:#fff0f3}.contact-message-preview>div strong,.contact-message-preview>div span{display:block}.contact-message-preview>div span{margin-top:.2rem;color:#765b61;font-size:.82rem}.contact-message-preview .btn{justify-self:start}
-.contact-message-preview textarea{width:100%;min-height:150px;padding:.8rem;border:1px solid #edcbd1;border-radius:10px;background:#fff;color:var(--ink);font: .85rem/1.5 monospace}
 .contact-privacy{margin:1rem 0 0;color:#876d73;font-size:.75rem}
 .contact-faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem;margin-bottom:5rem}
 .contact-faq-list details{padding:1.1rem 0;border-bottom:1px solid #efd8dc}.contact-faq-list summary{cursor:pointer;color:#40151e;font-weight:800}.contact-faq-list details p{margin:.8rem 0 0;color:#765b61;font-size:.9rem}
