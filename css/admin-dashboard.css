@@ -291,3 +291,19 @@
 .admin-bank-form>button{justify-self:start}
 .admin-record .admin-actions{align-items:center}
 @media(max-width:600px){.admin-bank-form>button{width:100%}}
+
+
+/* Registered blood bank list */
+.admin-bank-list{display:grid;gap:.85rem;margin:1rem 0}
+.admin-bank-card{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.2rem;border:1px solid #f0c4cc;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fff9fa 100%);box-shadow:0 6px 18px #5a07160a}
+.admin-bank-card-details{min-width:0;display:grid;gap:.3rem}
+.admin-bank-card-title-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.admin-bank-card-title-row h4{margin:0;color:var(--wine);font-size:1.05rem}
+.admin-bank-card-details p{margin:0;color:#765f65;font-size:.9rem;overflow-wrap:anywhere}
+.admin-bank-status{display:inline-flex;align-items:center;padding:.25rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800}
+.admin-bank-status.is-verified{background:#e7f8ee;color:#176b3a}
+.admin-bank-status.is-pending{background:#fff2df;color:#8a5310}
+.admin-bank-coordinates{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem!important}
+.admin-bank-card-actions{flex-shrink:0}
+.admin-bank-empty{padding:1rem;border:1px dashed #e8b8c1;border-radius:12px;background:#fffafb;color:#76515a}
+@media(max-width:600px){.admin-bank-card{flex-direction:column;padding:1rem}.admin-bank-card-actions,.admin-bank-card-actions button{width:100%}}
