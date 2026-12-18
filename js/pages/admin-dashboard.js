@@ -76,14 +76,13 @@
         form.append(mapWrap);
         const inputs={};
         for(const [name,labelText,type,placeholder] of fields){
-          if(name==='lat'||name==='lng'){
-            const input=el('input');input.name=name;input.type='hidden';inputs[name]=input;form.append(input);
-            continue;
-          }
-          const wrap=el('label',null,'admin-bank-field');
-          wrap.append(el('span',labelText));
+          const coordinate=name==='lat'||name==='lng';
+          const wrap=el('label',null,coordinate?'admin-bank-field admin-bank-coordinate-field':'admin-bank-field');
+          wrap.append(el('span',coordinate?(name==='lat'?'Latitude':'Longitude'):labelText));
           const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.required=true;input.autocomplete='off';
           if(name==='phone'){input.maxLength=20;}
+          if(name==='lat'){input.step='any';input.min='-90';input.max='90';input.inputMode='decimal';}
+          if(name==='lng'){input.step='any';input.min='-180';input.max='180';input.inputMode='decimal';}
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
         const groupSection=el('fieldset',null,'admin-bank-groups-fieldset');
@@ -144,6 +143,19 @@
             else selectedMarker.setLatLng(latlng);
             selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
           };
+          const updateMapFromCoordinates=()=>{
+            const lat=Number(inputs.lat.value),lng=Number(inputs.lng.value);
+            if(!inputs.lat.value.trim()||!inputs.lng.value.trim()||!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
+            const point=L.latLng(lat,lng);
+            if(!selectedMarker)selectedMarker=L.marker(point,{draggable:true}).addTo(locationMap);
+            else selectedMarker.setLatLng(point);
+            selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
+            locationMap.setView(point,16);
+          };
+          inputs.lat.addEventListener('change',updateMapFromCoordinates);
+          inputs.lng.addEventListener('change',updateMapFromCoordinates);
+          inputs.lat.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();updateMapFromCoordinates();}});
+          inputs.lng.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();updateMapFromCoordinates();}});
           locationMap.on('click',event=>setPoint(event.latlng));
           const searchPlaces=async()=>{
             const query=placeSearch.value.trim();
