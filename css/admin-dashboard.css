@@ -106,3 +106,8 @@
   border-color:var(--wine);
   transform:translateY(-1px);
 }
+
+.admin-blood-group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1rem 0}
+.admin-blood-group-card{padding:1.1rem;border:1px solid #f3c6cd;border-radius:16px;background:var(--paper)}
+.admin-blood-type{display:block;font:700 1.8rem Sora,system-ui,sans-serif;color:var(--red);margin-bottom:.65rem}
+.admin-blood-group-counts{display:grid;gap:.35rem;color:var(--ink);font-size:.88rem}
