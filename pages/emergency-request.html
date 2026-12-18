@@ -16,49 +16,40 @@
 <meta name="twitter:description" content="Submit a blood request for review and connect with participating blood banks. For urgent care, contact a hospital or blood bank directly.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Request Blood Through BloodOra","description":"Submit a blood request for review and connect with participating blood banks. For urgent care, contact a hospital or blood bank directly.","url":"https://blood-ora.vercel.app/pages/emergency-request.html","isPartOf":{"@type":"WebSite","name":"BloodOra","url":"https://blood-ora.vercel.app/"},"inLanguage":"en-IN"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/emergency-request.css?v=layout-fix-20261218"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/forms.css"><link rel="stylesheet" href="../css/map.css"><link rel="stylesheet" href="../css/contact.css"><link rel="stylesheet" href="../css/emergency-request.css?v=contact-layout-20261218"><link rel="icon" href="../assets/icons/drop.svg"></head><body>
 <header class="bar"><a class="logo" href="../index.html">BloodOra</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="find-blood.html">Find blood</a><a href="availability.html">Availability</a><a href="blood-banks.html">Blood banks</a><a href="camps.html">Camps</a><a href="register.html">Donate</a><a href="emergency-request.html">Emergency</a><a href="login.html">Log in</a></nav></header>
-<main class="emergency-page">
-  <section class="emergency-hero">
-    <div><span class="emergency-eyebrow">BLOODORA · REQUEST SUPPORT</span><h1>Every minute matters.</h1><p>Submit a blood request so our team can review it and notify compatible registered donors.</p></div>
-    <aside class="emergency-callout"><strong>Need blood immediately?</strong><p>Do not wait for an online response. Contact your treating hospital and nearby blood banks directly.</p><a href="blood-banks.html">Find blood banks <span aria-hidden="true">→</span></a></aside>
-  </section>
-  <div class="emergency-layout">
-    <section class="emergency-form-card">
-      <div class="emergency-section-heading"><span class="emergency-step">01</span><div><h2>Blood requirement</h2><p>Enter the details exactly as confirmed by the hospital.</p></div></div>
-      <form id="blood-request-form" class="emergency-form" novalidate>
-        <section class="emergency-form-section">
-          <div class="emergency-section-heading"><span class="emergency-step">01</span><div><h2>Blood requirement</h2><p>Choose the required blood group and quantity.</p></div></div>
-          <div class="emergency-fields-grid">
-            <label class="emergency-field"><span>Blood group needed</span><select name="group" required><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></label>
-            <label class="emergency-field"><span>Units required</span><input name="units" type="number" required min="1" max="20" step="1" inputmode="numeric" placeholder="Enter number of units"></label>
-          </div>
-        </section>
-        <section class="emergency-form-section">
-          <div class="emergency-section-heading"><span class="emergency-step">02</span><div><h2>Hospital details</h2><p>Where is the patient receiving treatment?</p></div></div>
-          <div class="emergency-fields-grid">
-            <label class="emergency-field"><span>Hospital name</span><input name="hospital" type="text" required maxlength="120" autocomplete="organization" placeholder="Enter hospital name"></label>
-            <label class="emergency-field"><span>City</span><input name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Enter city"></label>
-          </div>
-        </section>
-        <section class="emergency-form-section">
-          <div class="emergency-section-heading"><span class="emergency-step">03</span><div><h2>Contact person</h2><p>Provide a reachable contact number for coordination.</p></div></div>
-          <div class="emergency-fields-grid">
-            <label class="emergency-field emergency-field-wide"><span>Contact phone</span><input name="contact" type="tel" required minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210"></label>
-          </div>
-        </section>
-        <p class="emergency-privacy">Your request details are used to coordinate this blood request. Avoid entering unnecessary personal or medical information.</p>
-        <label class="emergency-consent"><input name="confirm" type="checkbox" required><span>I confirm these details were provided or verified by the treating hospital.</span></label>
-        <button class="btn emergency-submit" type="submit">Submit blood request <span aria-hidden="true">→</span></button>
-      </form>/form>
-      <p id="msg" class="emergency-message" role="status" aria-live="polite"></p>
-    </section>
-    <aside class="emergency-side">
-      <article class="emergency-side-card"><span class="emergency-side-icon" aria-hidden="true">✓</span><h3>What happens next?</h3><ol><li>Your request is submitted for verification.</li><li>An admin reviews the hospital and request details.</li><li>After approval, compatible registered donors can be notified.</li></ol></article>
-      <article class="emergency-side-card emergency-help-card"><h3>Helpful links</h3><a href="find-blood.html">Search for compatible blood</a><a href="availability.html">Check reported availability</a><a href="blood-banks.html">View participating blood banks</a><p>Stock information can change. Always confirm availability directly with the blood bank.</p></article>
-    </aside>
-  </div>
-  <section class="emergency-history"><div class="emergency-history-heading"><div><span class="emergency-eyebrow">YOUR ACTIVITY</span><h2>My blood requests</h2><p>Track the latest status of requests submitted from your account.</p></div><button id="refresh-requests" class="emergency-refresh" type="button">Refresh status ↻</button></div><div id="list" class="emergency-request-list"></div></section>
+<main class="contact-page emergency-contact-page">
+<section class="contact-hero emergency-hero">
+  <div class="contact-hero-copy"><span class="contact-kicker">BLOODORA · EMERGENCY SUPPORT</span><h1>Every minute.<br><span>Every connection.</span></h1><p>Share a verified blood requirement with our team so it can be reviewed and coordinated with compatible registered donors.</p><a class="contact-primary-link" href="#blood-request-form">Create a blood request <span aria-hidden="true">↓</span></a></div>
+  <div class="contact-hero-art" aria-hidden="true"><div class="contact-orbit orbit-one"></div><div class="contact-orbit orbit-two"></div><svg class="contact-drop" viewBox="0 0 180 220"><defs><linearGradient id="emergencyDropFill" x1="28" y1="22" x2="145" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb3bd"/><stop offset=".28" stop-color="#ff526d"/><stop offset=".62" stop-color="#e11d3f"/><stop offset="1" stop-color="#79091f"/></linearGradient><linearGradient id="emergencyDropShine" x1="40" y1="35" x2="92" y2="132" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M90 8C72 38 20 100 20 145a70 70 0 0 0 140 0C160 100 108 38 90 8Z" fill="url(#emergencyDropFill)"/><path d="M76 43C57 70 38 103 38 133c0 13 5 23 14 30" fill="none" stroke="url(#emergencyDropShine)" stroke-width="13" stroke-linecap="round"/></svg><span class="contact-art-caption">A clear request<br>helps coordination.</span></div>
+</section>
+<section class="contact-quick" aria-label="Emergency guidance">
+  <a class="contact-quick-card" href="blood-banks.html"><span class="contact-icon" aria-hidden="true">＋</span><span><strong>Find blood banks</strong><small>Contact a listed blood bank directly.</small></span><b aria-hidden="true">↗</b></a>
+  <a class="contact-quick-card" href="find-blood.html"><span class="contact-icon" aria-hidden="true">⌕</span><span><strong>Find blood</strong><small>Search reported blood availability.</small></span><b aria-hidden="true">↗</b></a>
+  <a class="contact-quick-card" href="availability.html"><span class="contact-icon" aria-hidden="true">✓</span><span><strong>Check availability</strong><small>View currently reported stock details.</small></span><b aria-hidden="true">↗</b></a>
+</section>
+<section class="contact-content emergency-content">
+  <div class="contact-form-intro"><span class="contact-kicker">REQUEST FORM</span><h2>Submit a blood requirement.</h2><p>Enter details confirmed by the treating hospital. Your request will be submitted for review before any donor coordination.</p><div class="contact-note"><strong>Need blood immediately?</strong><p>Do not wait for an online response. Contact the treating hospital and nearby blood banks directly. For a medical emergency in India, call 112.</p></div><div class="emergency-next-steps"><h3>What happens next?</h3><ol><li>Your request is submitted for verification.</li><li>An admin reviews the request details.</li><li>After approval, compatible registered donors may be notified.</li></ol></div></div>
+  <form class="contact-form emergency-form" id="blood-request-form" novalidate>
+    <div class="contact-form-heading"><h3>Blood request details</h3><span>All fields are required</span></div>
+    <div class="contact-fields">
+      <label>Blood group needed *<select name="group" required><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></label>
+      <label>Units required *<input name="units" type="number" required min="1" max="20" step="1" inputmode="numeric" placeholder="Number of units"></label>
+      <label class="field-wide">Hospital name *<input name="hospital" type="text" required maxlength="120" autocomplete="organization" placeholder="Enter hospital name"></label>
+      <label class="field-wide">City *<input name="city" type="text" required maxlength="80" autocomplete="address-level2" placeholder="Enter city"></label>
+      <label class="field-wide">Contact phone *<input name="contact" type="tel" required minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" autocomplete="tel" inputmode="tel" placeholder="e.g. +91 98765 43210"></label>
+    </div>
+    <p class="emergency-form-note">Only provide information needed to coordinate this request. Do not enter passwords, OTPs or unnecessary medical details.</p>
+    <label class="emergency-confirm"><input name="confirm" type="checkbox" required><span>I confirm these details were provided or verified by the treating hospital.</span></label>
+    <div class="contact-form-actions"><button class="btn" type="submit">Submit blood request <span aria-hidden="true">→</span></button></div>
+    <p class="contact-form-status" id="msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<section class="emergency-history">
+  <div class="emergency-history-heading"><div><span class="contact-kicker">YOUR ACTIVITY</span><h2>My blood requests</h2><p>Review the latest status of requests submitted from your account.</p></div><button id="refresh-requests" class="emergency-refresh" type="button">Refresh status ↻</button></div>
+  <div id="list" class="emergency-request-list"></div>
+</section>
+<section class="contact-emergency emergency-safety"><div><span class="contact-kicker">IMPORTANT</span><h2>BloodOra is not an emergency service.</h2><p>Online requests are subject to review and availability. BloodOra cannot guarantee blood stock, donor response, or ambulance dispatch. Always confirm directly with a hospital or blood bank.</p></div><a href="tel:112" class="contact-emergency-call">Call 112 <span aria-hidden="true">↗</span></a></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../js/config/supabase.js"></script><script src="../js/services/auth.js"></script><script src="../js/services/inventory.js"></script><script src="../js/services/donors.js"></script><script src="../js/services/banks.js"></script><script src="../js/services/requests.js"></script><script src="../js/services/camps.js"></script><script src="../js/utils/validation.js"></script><script src="../js/components/footer.js"></script><script src="../js/components/navbar.js"></script><script src="../js/utils/helpers.js"></script>
