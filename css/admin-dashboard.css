@@ -242,3 +242,30 @@
   border-color:var(--red);
   box-shadow:0 0 0 3px #e11d3f18;
 }
+
+
+/* Admin donation camp form */
+.admin-camp-form{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+  margin:1rem 0 2rem;
+  padding:1.25rem;
+  border:1px solid #f0c4cc;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fff7f8 100%);
+}
+.admin-camp-field{display:grid;gap:.45rem;min-width:0;color:var(--wine);font-size:.88rem;font-weight:800}
+.admin-camp-field input{
+  width:100%;min-height:46px;padding:.75rem .85rem;
+  border:1px solid #e8c2c9;border-radius:11px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:500;
+}
+.admin-camp-field input:focus{outline:3px solid #e11d3f20;border-color:var(--red)}
+.admin-camp-form button{grid-column:1/-1;justify-self:start;min-height:46px;padding:.75rem 1.2rem}
+.admin-camp-list-heading{margin:1.5rem 0 .8rem;color:var(--wine)}
+.admin-camp-record{display:flex;justify-content:space-between;gap:1rem;margin:.7rem 0;padding:1rem 1.1rem;border:1px solid #f0dce0;border-radius:14px;background:#fff}
+.admin-camp-record-details strong{color:var(--wine)}
+.admin-camp-record-details p{margin:.35rem 0;color:#765f65}
+.admin-camp-record-details span{font-size:.82rem;color:#a20d2c;font-weight:800}
+@media(max-width:620px){.admin-camp-form{grid-template-columns:1fr;padding:1rem}.admin-camp-form button{grid-column:1}.admin-camp-record{padding:.85rem}}
