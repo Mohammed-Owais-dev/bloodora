@@ -58,7 +58,7 @@ body.page-login, body.page-register {
 .page-register .page { max-width: 980px; }
 .page-login .page, .page-register .page { width: 100%; }
 .page-login h1, .page-register h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
-.page-login h1 { color: var(--wine); }
+.page-login h1 { color: var(--wine); text-align: center; }
 .page-register h1 { color: #fff; }
 .card label { align-content: end; }
 
