@@ -164,7 +164,6 @@
           };
           setTimeout(()=>locationMap.invalidateSize(),100);
         }else{mapCanvas.textContent='Map could not load. Enter coordinates manually.';locate.disabled=true;}
-        return;
       }
       if(active==='Camps'){
         const form=el('form',null,'admin-camp-form');
