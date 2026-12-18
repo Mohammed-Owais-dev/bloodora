@@ -23,7 +23,6 @@
       C314 144 270 91 256 24Z"/>
   </defs>
 
-  <rect width="512" height="512" fill="#000"/>
   <use href="#shape" fill="url(#drop)"/>
   <use href="#shape" fill="url(#shade)"/>
 
