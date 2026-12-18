@@ -55,12 +55,17 @@
         const mapWrap=el('div',null,'admin-bank-map-wrap');
         const mapHeading=el('strong','Choose the bank location on the map','admin-bank-map-title');
         const mapHelp=el('p','Click anywhere on the map to place the pin, or drag the pin to adjust it.','admin-bank-help');
+        const searchWrap=el('div',null,'admin-bank-map-search');
+        const placeSearch=el('input');placeSearch.type='search';placeSearch.placeholder='Search city, area or address…';placeSearch.setAttribute('aria-label','Search map location');
+        const searchButton=el('button','Search','admin-action');searchButton.type='button';
+        const searchResults=el('div',null,'admin-bank-search-results');searchResults.setAttribute('aria-live','polite');
+        searchWrap.append(placeSearch,searchButton);
         const mapCanvas=el('div',null,'admin-bank-map');
         mapCanvas.id='admin-bank-location-map';
         const mapActions=el('div',null,'admin-bank-map-actions');
         const locate=el('button','Use my current location','admin-action');locate.type='button';
         mapActions.append(locate);
-        mapWrap.append(mapHeading,mapHelp,mapCanvas,mapActions);
+        mapWrap.append(mapHeading,mapHelp,searchWrap,searchResults,mapCanvas,mapActions);
         form.append(mapWrap);
         const inputs={};
         for(const [name,labelText,type,placeholder] of fields){
@@ -110,6 +115,30 @@
             selectedMarker.off('dragend').on('dragend',()=>setPoint(selectedMarker.getLatLng()));
           };
           locationMap.on('click',event=>setPoint(event.latlng));
+          const searchPlaces=async()=>{
+            const query=placeSearch.value.trim();
+            if(!query){searchResults.textContent='Enter a city, area or address to search.';return;}
+            searchButton.disabled=true;searchResults.textContent='Searching places…';
+            try{
+              const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q='+encodeURIComponent(query);
+              const response=await fetch(url,{headers:{'Accept':'application/json'}});
+              if(!response.ok)throw new Error('Place search is temporarily unavailable.');
+              const places=await response.json();searchResults.replaceChildren();
+              if(!places.length){searchResults.textContent='No matching places found. Try a nearby city or a more specific name.';return;}
+              for(const place of places){
+                const option=el('button',place.display_name,'admin-bank-search-result');option.type='button';
+                option.addEventListener('click',()=>{
+                  const point=L.latLng(Number(place.lat),Number(place.lon));
+                  locationMap.setView(point,16);setPoint(point);searchResults.replaceChildren();
+                  searchResults.textContent='Location selected. Click the map or drag the pin to fine-tune it.';
+                });
+                searchResults.append(option);
+              }
+            }catch(error){searchResults.textContent=error.message||'Could not search for that place.';}
+            finally{searchButton.disabled=false;}
+          };
+          searchButton.addEventListener('click',searchPlaces);
+          placeSearch.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();searchPlaces();}});
           locate.addEventListener('click',()=>{
             if(!navigator.geolocation){message('Location is not supported by this browser.');return;}
             message('Getting your current location…');
