@@ -117,7 +117,30 @@
         });
         panel.append(form);
         panel.append(el('h3',editingBank?'Other registered banks':'Registered blood banks','admin-camp-list-heading'));
-        if(!data.Banks.length){panel.append(el('p','No blood banks have been added yet.'));return;}
+        if(!data.Banks.length){panel.append(el('p','No blood banks have been added yet.','admin-bank-empty'));return;}
+        const bankList=el('div',null,'admin-bank-list');
+        for(const bank of data.Banks){
+          const card=el('article',null,'admin-bank-card');
+          const details=el('div',null,'admin-bank-card-details');
+          const titleRow=el('div',null,'admin-bank-card-title-row');
+          titleRow.append(el('h4',bank.name||'Unnamed blood bank'));
+          titleRow.append(el('span',bank.verified?'Verified':'Pending verification','admin-bank-status '+(bank.verified?'is-verified':'is-pending')));
+          details.append(titleRow);
+          details.append(el('p',bank.city||'City not provided'));
+          details.append(el('p',bank.address||'Address not provided'));
+          details.append(el('p',bank.phone||'Contact number not provided'));
+          if(bank.lat!=null&&bank.lng!=null){
+            const coordinates=el('p',Number(bank.lat).toFixed(5)+', '+Number(bank.lng).toFixed(5),'admin-bank-coordinates');
+            details.append(coordinates);
+          }
+          const actions=el('div',null,'admin-actions admin-bank-card-actions');
+          const edit=el('button','Edit bank','admin-action');edit.type='button';
+          edit.onclick=()=>{editingBankId=bank.id;render();message('Editing '+(bank.name||'blood bank')+'.');panel.scrollIntoView({behavior:'smooth',block:'start'});};
+          actions.append(edit);
+          card.append(details,actions);
+          bankList.append(card);
+        }
+        panel.append(bankList);
         if(window.L){
           const locationMap=L.map(mapCanvas).setView(
             editingBank?[editingBank.lat,editingBank.lng]:[20.5937,78.9629],
