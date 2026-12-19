@@ -139,7 +139,10 @@
       console.warn('Could not load account role; profile menu remains available.', error);
     }
 
-    nav.append(profile);
+    // Keep the profile control outside the collapsible mobile navigation so it stays visible and tappable.
+    const header = document.querySelector('.bar');
+    if (header) header.append(profile);
+    else nav.append(profile);
   })();
   // Load the floating BloodOra AI widget on every page that uses the shared navbar.
   const chatbotStyles = document.createElement('link');
