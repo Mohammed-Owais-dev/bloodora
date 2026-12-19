@@ -411,3 +411,25 @@
 .admin-action-secondary{background:#fff!important;color:#8f1830!important;border:1px solid #e6b7c0!important}
 .admin-bank-card-actions button:disabled{opacity:.65;cursor:wait}
 @media(max-width:600px){.admin-bank-card-actions{display:grid;grid-template-columns:1fr;width:100%}}
+
+
+/* Registered donation camp management — aligned with blood bank cards */
+.admin-camp-list{display:grid;gap:.85rem;margin:1rem 0}
+.admin-camp-card{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 1.2rem;border:1px solid #f0c4cc;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fff9fa 100%);box-shadow:0 6px 18px #5a07160a}
+.admin-camp-card-details{min-width:0;display:grid;gap:.35rem}
+.admin-camp-card-title-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.admin-camp-card-title-row h4{margin:0;color:var(--wine);font-size:1.05rem}
+.admin-camp-card-details p{margin:0;color:#765f65;font-size:.9rem;overflow-wrap:anywhere}
+.admin-camp-status{display:inline-flex;align-items:center;padding:.25rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800}
+.admin-camp-status.is-upcoming{background:#e7f8ee;color:#176b3a}
+.admin-camp-status.is-past{background:#f1edf0;color:#6b5960}
+.admin-camp-date,.admin-camp-coordinates{font-variant-numeric:tabular-nums}
+.admin-camp-card-actions{display:flex;flex-shrink:0;flex-wrap:wrap;gap:.55rem}
+.admin-camp-cancel,.admin-camp-card-actions .admin-action-secondary{background:#fff!important;color:#8f1830!important;border:1px solid #e6b7c0!important}
+.admin-camp-cancel:hover,.admin-camp-card-actions .admin-action-secondary:hover{background:#fff0f3!important}
+.admin-camp-form>button{justify-self:start}
+@media(max-width:600px){
+ .admin-camp-card{flex-direction:column;padding:1rem}
+ .admin-camp-card-actions,.admin-camp-card-actions button{width:100%}
+ .admin-camp-form>button{width:100%}
+}
