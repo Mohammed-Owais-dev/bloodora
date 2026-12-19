@@ -9,16 +9,16 @@
   root.id = 'bloodora-ai-widget';
   root.innerHTML = `
     <button class="boa-launcher" type="button" aria-label="Open BloodOra AI chat" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v1h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h1V9Z"/><path d="M12 3V2M9 14h.01M15 14h.01M9 17h6"/></svg>
+      <img class="boa-avatar-image" src="https://cdn.leonardo.ai/users/1e654c9a-2b12-4041-a971-44fa0d8cd678/generations/a0ac7edf-c286-44bf-880b-dfb056af1894/segments/1:4:1/Lucid_Origin_Create_a_clean_modern_gaming_logo_for_a_Russian_c_0.jpg" alt="BloodOra AI logo">
     </button>
     <section class="boa-panel" aria-label="BloodOra AI chat" aria-hidden="true">
       <header class="boa-header">
-        <div class="boa-brand"><span class="boa-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S5.5 10 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 10 12 2.8 12 2.8Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span><span><strong>BloodOra AI</strong></span></div>
+        <div class="boa-brand"><span class="boa-mark"><img class="boa-avatar-image" src="https://cdn.leonardo.ai/users/1e654c9a-2b12-4041-a971-44fa0d8cd678/generations/a0ac7edf-c286-44bf-880b-dfb056af1894/segments/1:4:1/Lucid_Origin_Create_a_clean_modern_gaming_logo_for_a_Russian_c_0.jpg" alt="BloodOra AI logo"></span><span><strong>BloodOra AI</strong></span></div>
         <div class="boa-actions"><button type="button" class="boa-maximize" aria-label="Open full-page chat" title="Open full-page chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><button type="button" class="boa-close" aria-label="Close chat">×</button></div>
       </header>
       <div class="boa-messages" role="log" aria-live="polite">
         <section class="boa-welcome">
-          <div class="boa-welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5C20 14 10 22 10 31a14 14 0 0 0 28 0C38 22 28 14 24 5Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></div>
+          <div class="boa-welcome-icon"><img class="boa-avatar-image" src="https://cdn.leonardo.ai/users/1e654c9a-2b12-4041-a971-44fa0d8cd678/generations/a0ac7edf-c286-44bf-880b-dfb056af1894/segments/1:4:1/Lucid_Origin_Create_a_clean_modern_gaming_logo_for_a_Russian_c_0.jpg" alt="BloodOra AI logo"></div>
           <span class="boa-eyebrow">BLOODORA AI • HERE TO HELP</span>
           <h1>How can I help you today?</h1>
           <p>Ask about blood donation, blood groups, or finding blood banks near you.</p>
