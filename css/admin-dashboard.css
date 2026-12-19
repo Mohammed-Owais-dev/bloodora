@@ -343,3 +343,62 @@
 @media(max-width:380px){
   .admin-bank-stock-option{grid-template-columns:1fr}
 }
+
+
+/* Clean optional blood-group picker: checkbox cards only, no availability dropdowns */
+.admin-bank-groups-fieldset{
+  display:block;
+  grid-column:1/-1;
+  padding:1.25rem;
+  border:1px solid #f0c4cc;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fff8f9 100%);
+}
+.admin-bank-groups-fieldset legend{
+  padding:0 .55rem;
+  color:var(--wine);
+  font-size:1.02rem;
+  font-weight:800;
+}
+.admin-bank-groups-fieldset .admin-bank-help{
+  margin:.15rem 0 1rem;
+  color:#76515a;
+  line-height:1.55;
+}
+.admin-bank-group-options{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.7rem;
+}
+.admin-bank-group-option{
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  padding:.75rem;
+  border:1px solid #efd0d5;
+  border-radius:13px;
+  background:#fff;
+  color:var(--wine);
+  font-size:1rem;
+  font-weight:850;
+}
+.admin-bank-group-option:has(input:checked){
+  border-color:#e11d3f;
+  background:linear-gradient(145deg,#fff0f2,#ffe3e8);
+  color:#a20d2c;
+  box-shadow:0 4px 13px #e11d3f14;
+}
+.admin-bank-group-option input{
+  appearance:auto;
+  -webkit-appearance:checkbox;
+  accent-color:#e11d3f;
+  width:17px;
+  height:17px;
+  margin:0;
+}
+@media(max-width:650px){
+  .admin-bank-group-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-bank-group-option{min-height:54px}
+}
