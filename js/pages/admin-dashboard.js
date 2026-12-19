@@ -84,7 +84,34 @@
           if(editingBank)input.value=editingBank[name]??'';
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
-        form.append(el('p','Blood group and stock information can be added separately later. You do not need to enter any blood groups to register a bank.','admin-bank-help'));
+        // Optional inventory settings. Existing entries are preselected when editing.
+        const stockFieldset=el('fieldset',null,'admin-bank-groups-fieldset');
+        stockFieldset.append(el('legend','Blood group and stock settings (optional)'));
+        stockFieldset.append(el('p','Select only the blood groups this bank currently handles, then choose their availability. Leave all groups unchecked to save the bank without stock information. Unselected existing entries are left unchanged.','admin-bank-help'));
+        const groupOptions=el('div',null,'admin-bank-group-options');
+        const stockInputs={};
+        const groupOrder=['O+','O-','A+','A-','B+','B-','AB+','AB-'];
+        const bankStock=editingBank?data.Inventory.filter(item=>item.bank_id===editingBank.id):[];
+        for(const group of groupOrder){
+          const current=bankStock.find(item=>String(item.blood_group).toUpperCase()===group);
+          const option=el('div',null,'admin-bank-stock-option');
+          const checkLabel=el('label',null,'admin-bank-group-option');
+          const checkbox=el('input');checkbox.type='checkbox';checkbox.checked=!!current;checkbox.value=group;
+          const groupName=el('span',group);
+          checkLabel.append(checkbox,groupName);
+          const availability=el('select');availability.name='stock_'+group;availability.setAttribute('aria-label',group+' stock availability');
+          for(const [value,label] of [['true','Available'],['false','Unavailable']]){
+            const opt=el('option',label);opt.value=value;availability.append(opt);
+          }
+          availability.value=current?.available===false?'false':'true';
+          availability.disabled=!checkbox.checked;
+          checkbox.addEventListener('change',()=>{availability.disabled=!checkbox.checked;});
+          option.append(checkLabel,availability);
+          groupOptions.append(option);
+          stockInputs[group]={checkbox,availability};
+        }
+        stockFieldset.append(groupOptions);
+        form.append(stockFieldset);
         const submit=el('button',editingBank?'Save bank changes':'Add blood bank','admin-action');submit.type='submit';
         form.append(submit);
         if(editingBank){
@@ -108,10 +135,26 @@
               ? await db.from('blood_banks').update(payload).eq('id',editingBank.id).select('id').single()
               : await db.from('blood_banks').insert({...payload,verified:false}).select('id').single();
             if(result.error){message('Could not save blood bank: '+result.error.message);return;}
+            const savedBankId=result.data.id;
+            const stockRows=groupOrder.filter(group=>stockInputs[group].checkbox.checked).map(group=>({
+              bank_id:savedBankId,
+              blood_group:group,
+              available:stockInputs[group].availability.value==='true',
+              updated_at:new Date().toISOString()
+            }));
+            if(stockRows.length){
+              const stockResult=await db.from('inventory').upsert(stockRows,{onConflict:'bank_id,blood_group'});
+              if(stockResult.error){
+                editingBankId=null;
+                await load();active='Banks';render();
+                message('Bank details saved, but stock settings could not be saved: '+stockResult.error.message);
+                return;
+              }
+            }
             editingBankId=null;
             await load();
             active='Banks';render();
-            message(editingBank?'Blood bank details updated successfully.':'Blood bank added successfully. It is pending admin verification.');
+            message(editingBank?'Blood bank details and selected stock settings updated successfully.':'Blood bank added successfully. It is pending admin verification.');
           }catch(error){message('Could not save blood bank: '+error.message);}
           finally{submit.disabled=false;}
         });
@@ -134,8 +177,8 @@
             details.append(coordinates);
           }
           const actions=el('div',null,'admin-actions admin-bank-card-actions');
-          const edit=el('button','Edit bank','admin-action');edit.type='button';
-          edit.onclick=()=>{editingBankId=bank.id;render();message('Editing '+(bank.name||'blood bank')+'.');panel.scrollIntoView({behavior:'smooth',block:'start'});};
+          const edit=el('button','Edit details','admin-action');edit.type='button';
+          edit.onclick=()=>{editingBankId=bank.id;active='Banks';render();message('Editing '+(bank.name||'blood bank')+'.');panel.scrollIntoView({behavior:'smooth',block:'start'});};
           actions.append(edit);
           card.append(details,actions);
           bankList.append(card);
@@ -187,6 +230,7 @@
           };
           setTimeout(()=>locationMap.invalidateSize(),100);
         }else{mapCanvas.textContent='Map could not load. Enter coordinates manually.';locate.disabled=true;}
+        return;
       }
       if(active==='Camps'){
         const form=el('form',null,'admin-camp-form');
