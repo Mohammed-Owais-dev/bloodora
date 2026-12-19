@@ -249,3 +249,11 @@
 @media(max-width:700px){
   #bloodora-ai-widget.boa-full-page .boa-header{background:linear-gradient(110deg,var(--boa-night),var(--boa-wine))!important}
 }
+
+
+/* Requested BloodOra AI avatar */
+#bloodora-ai-widget .boa-avatar-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#bloodora-ai-widget .boa-launcher{overflow:hidden;padding:0;background:#fff;border:2px solid #fff}
+#bloodora-ai-widget .boa-mark{overflow:hidden;padding:0;background:#fff;border:1px solid #ffffff40}
+#bloodora-ai-widget .boa-welcome-icon{overflow:hidden;padding:0;border-radius:20px;background:#fff}
+#bloodora-ai-widget .boa-launcher .boa-avatar-image{border-radius:50%}
