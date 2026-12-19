@@ -168,9 +168,28 @@
             details.append(coordinates);
           }
           const actions=el('div',null,'admin-actions admin-bank-card-actions');
+          const verify=el('button',bank.verified?'Unverify bank':'Verify bank','admin-action '+(bank.verified?'admin-action-secondary':'admin-action-verify'));
+          verify.type='button';
+          verify.disabled=false;
+          verify.onclick=async()=>{
+            const nextStatus=!bank.verified;
+            verify.disabled=true;
+            verify.textContent=nextStatus?'Verifying…':'Updating…';
+            try{
+              const result=await db.from('blood_banks').update({verified:nextStatus}).eq('id',bank.id).select('id,verified').single();
+              if(result.error)throw result.error;
+              await load();
+              active='Banks';render();
+              message(nextStatus?'Blood bank verified successfully. It can now appear in verified bank results.':'Blood bank verification has been removed.');
+            }catch(error){
+              verify.disabled=false;
+              verify.textContent=bank.verified?'Unverify bank':'Verify bank';
+              message('Could not update verification status: '+(error.message||'Please check admin permissions.'));
+            }
+          };
           const edit=el('button','Edit details','admin-action');edit.type='button';
           edit.onclick=()=>{editingBankId=bank.id;active='Banks';render();message('Editing '+(bank.name||'blood bank')+'.');panel.scrollIntoView({behavior:'smooth',block:'start'});};
-          actions.append(edit);
+          actions.append(verify,edit);
           card.append(details,actions);
           bankList.append(card);
         }
