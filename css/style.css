@@ -140,3 +140,17 @@ button:disabled{opacity:.6;cursor:wait}
   .bar{align-items:center;flex-wrap:wrap;gap:.55rem}
   .bar>.profile-menu{margin-left:auto}
 }
+
+
+/* Desktop navbar alignment: center navigation between brand and profile */
+@media(min-width:1201px){
+  .bar>#nav{
+    width:auto;
+    margin-left:auto;
+    margin-right:auto;
+    justify-content:center;
+    align-items:center;
+    flex:0 1 auto;
+  }
+  .bar>.profile-menu{margin-left:0}
+}
