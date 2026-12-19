@@ -9,7 +9,7 @@
     const {data:profile,error:pe} = await db.from('profiles').select('role').eq('id',user.id).maybeSingle();
     if(pe || profile?.role !== 'admin'){ message('Admin access required.'); return; }
     root.hidden = false;
-    let active = 'Requests', data = {}, editingBankId = null;
+    let active = 'Requests', data = {}, editingBankId = null, editingCampId = null;
     const el = (tag,txt,cls) => { const n=document.createElement(tag); if(txt!=null)n.textContent=txt; if(cls)n.className=cls; return n; };
     async function load(){
       message('Loading dashboard…');
@@ -243,6 +243,7 @@
         return;
       }
       if(active==='Camps'){
+        const editingCamp=data.Camps.find(camp=>camp.id===editingCampId)||null;
         const form=el('form',null,'admin-camp-form');
         const fields=[
           ['title','Camp name','text','e.g. Community Blood Donation Camp'],
@@ -270,13 +271,15 @@
           label.append(el('span',labelText));
           const input=el('input');input.name=name;input.type=type;input.placeholder=placeholder;input.autocomplete='off';
           input.required=!['lat','lng'].includes(name);
+          if(editingCamp)input.value=editingCamp[name]??'';
           if(name==='camp_date')input.min=new Date().toISOString().slice(0,10);
           if(name==='lat'){input.step='any';input.min='-90';input.max='90';}
           if(name==='lng'){input.step='any';input.min='-180';input.max='180';}
           inputs[name]=input;label.append(input);form.append(label);
         }
-        const submit=el('button','Add donation camp','admin-action');submit.type='submit';
+        const submit=el('button',editingCamp?'Save camp changes':'Add donation camp','admin-action');submit.type='submit';
         form.append(submit);
+        if(editingCamp){const cancel=el('button','Cancel editing','admin-action admin-camp-cancel');cancel.type='button';cancel.onclick=()=>{editingCampId=null;render();message('Camp editing cancelled.');};form.append(cancel);}
         form.addEventListener('submit',async event=>{
           event.preventDefault();
           if(!form.reportValidity())return;
@@ -288,19 +291,21 @@
             if(!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180){message('Please choose a valid map location.');return;}
             values.lat=lat;values.lng=lng;
           }else{delete values.lat;delete values.lng;}
-          submit.disabled=true;message('Adding donation camp…');
+          submit.disabled=true;message(editingCamp?'Saving camp changes…':'Adding donation camp…');
           try{
-            const result=await db.from('camps').insert(values).select('id').single();
-            if(result.error){message('Could not add camp: '+result.error.message);return;}
-            form.reset();
+            const result=editingCamp
+              ? await db.from('camps').update(values).eq('id',editingCamp.id).select('id').single()
+              : await db.from('camps').insert(values).select('id').single();
+            if(result.error){message('Could not save camp: '+result.error.message);return;}
+            editingCampId=null;
             await load();active='Camps';render();
-            message('Donation camp added successfully.');
-          }catch(error){message('Could not add camp: '+error.message);}
+            message(editingCamp?'Donation camp updated successfully.':'Donation camp added successfully.');
+          }catch(error){message('Could not save camp: '+error.message);}
           finally{submit.disabled=false;}
         });
         panel.append(form);
         if(window.L){
-          const campMap=L.map(mapCanvas).setView([20.5937,78.9629],5);
+          const campMap=L.map(mapCanvas).setView(editingCamp&&editingCamp.lat!=null&&editingCamp.lng!=null?[editingCamp.lat,editingCamp.lng]:[20.5937,78.9629],editingCamp&&editingCamp.lat!=null&&editingCamp.lng!=null?15:5);
           L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(campMap);
           let marker=null;
           const setPoint=point=>{
@@ -308,6 +313,7 @@
             if(!marker)marker=L.marker(point,{draggable:true}).addTo(campMap);else marker.setLatLng(point);
             marker.off('dragend').on('dragend',()=>setPoint(marker.getLatLng()));
           };
+          if(editingCamp&&editingCamp.lat!=null&&editingCamp.lng!=null)setPoint(L.latLng(editingCamp.lat,editingCamp.lng));
           const syncPoint=()=>{
             if(!inputs.lat.value.trim()||!inputs.lng.value.trim())return;
             const lat=Number(inputs.lat.value),lng=Number(inputs.lng.value);
@@ -337,17 +343,44 @@
           searchInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();search();}});
           setTimeout(()=>campMap.invalidateSize(),100);
         }else{mapCanvas.textContent='Map could not load. You can still enter coordinates manually.';}
-        panel.append(el('h3','Existing camps','admin-camp-list-heading'));
-        if(!data.Camps.length){panel.append(el('p','No camps have been added yet.'));return;}
+        panel.append(el('h3',editingCamp?'Other registered camps':'Registered donation camps','admin-camp-list-heading'));
+        if(!data.Camps.length){panel.append(el('p','No donation camps have been added yet.','admin-bank-empty'));return;}
+        const campList=el('div',null,'admin-camp-list');
         for(const camp of data.Camps){
-          const card=el('article',null,'admin-camp-record');
-          const details=el('div',null,'admin-camp-record-details');
-          details.append(el('strong',camp.title),el('p',camp.organizer+' · '+camp.venue+', '+camp.city),el('span',new Date(camp.camp_date+'T00:00:00').toLocaleDateString()));
-          if(camp.lat!=null&&camp.lng!=null)details.append(el('a','Open map location ↗','admin-camp-map-link'));
-          card.append(details);panel.append(card);
-          const link=details.querySelector('a');
-          if(link){link.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(camp.lat+','+camp.lng);link.target='_blank';link.rel='noopener noreferrer';}
+          const card=el('article',null,'admin-camp-card');
+          const details=el('div',null,'admin-camp-card-details');
+          const titleRow=el('div',null,'admin-camp-card-title-row');
+          titleRow.append(el('h4',camp.title||'Untitled donation camp'));
+          const dateValue=camp.camp_date?new Date(camp.camp_date+'T00:00:00'):null;
+          const isPast=dateValue&&!Number.isNaN(dateValue.getTime())&&dateValue<new Date(new Date().toDateString());
+          titleRow.append(el('span',isPast?'Completed':'Upcoming','admin-camp-status '+(isPast?'is-past':'is-upcoming')));
+          details.append(titleRow);
+          details.append(el('p',camp.organizer||'Organiser not provided'));
+          details.append(el('p',(camp.venue||'Venue not provided')+' · '+(camp.city||'City not provided')));
+          details.append(el('p',dateValue&&!Number.isNaN(dateValue.getTime())?dateValue.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Date not provided','admin-camp-date'));
+          if(camp.lat!=null&&camp.lng!=null){
+            details.append(el('p',Number(camp.lat).toFixed(5)+', '+Number(camp.lng).toFixed(5),'admin-camp-coordinates'));
+            const mapLink=el('a','Open map location ↗','admin-camp-map-link');
+            mapLink.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(camp.lat+','+camp.lng);
+            mapLink.target='_blank';mapLink.rel='noopener noreferrer';details.append(mapLink);
+          }
+          const actions=el('div',null,'admin-actions admin-camp-card-actions');
+          const edit=el('button','Edit details','admin-action');edit.type='button';
+          edit.onclick=()=>{editingCampId=camp.id;active='Camps';render();message('Editing '+(camp.title||'donation camp')+'.');panel.scrollIntoView({behavior:'smooth',block:'start'});};
+          const remove=el('button','Delete camp','admin-action admin-action-secondary');remove.type='button';
+          remove.onclick=async()=>{
+            if(!confirm('Delete "'+(camp.title||'this donation camp')+'"? This cannot be undone.'))return;
+            remove.disabled=true;remove.textContent='Deleting…';
+            try{
+              const result=await db.from('camps').delete().eq('id',camp.id).select('id').single();
+              if(result.error)throw result.error;
+              if(editingCampId===camp.id)editingCampId=null;
+              await load();active='Camps';render();message('Donation camp deleted successfully.');
+            }catch(error){remove.disabled=false;remove.textContent='Delete camp';message('Could not delete camp: '+(error.message||'Please check admin permissions.'));}
+          };
+          actions.append(edit,remove);card.append(details,actions);campList.append(card);
         }
+        panel.append(campList);
         return;
       }
       if(active==='Blood Groups'){
