@@ -94,3 +94,32 @@ body.page-login, body.page-register {
 .groups button.gives { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M50 3C42 30 6 62 6 94a44 44 0 0 0 88 0C94 62 58 30 50 3Z' fill='%23ffd3da'/%3E%3Cpath d='M22 92c0 16 9 27 21 31' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .groups button[aria-pressed=true] { --drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath d='M50 3C42 30 6 62 6 94a44 44 0 0 0 88 0C94 62 58 30 50 3Z' fill='%23d90429' stroke='white' stroke-width='3'/%3E%3Cpath d='M22 92c0 16 9 27 21 31' fill='none' stroke='white' stroke-opacity='.7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .groups button span { top: 0; }
+
+/* Slightly shorter blood-drop artwork for a more natural proportion */
+.groups button,
+.groups button.gives,
+.groups button[aria-pressed=true]{
+  aspect-ratio:5 / 6.5;
+  padding-top:1.35rem;
+}
+
+/* Keep the signed-in profile control visible beside the menu on small screens */
+.bar>.logo{order:0}
+.bar>.menu{order:1}
+.bar>#nav{order:2}
+.bar>.profile-menu{order:3;margin-left:auto;flex:0 0 auto;z-index:1200}
+.bar>.profile-menu .profile-trigger{width:44px;height:44px;min-width:44px;touch-action:manipulation}
+.bar>.profile-menu .profile-dropdown{right:0;top:calc(100% + 8px);max-width:min(240px,calc(100vw - 32px));}
+@media(max-width:1200px){
+  .bar>.logo{order:0}
+  .bar>.menu{order:1}
+  .bar>.profile-menu{order:2;margin-left:auto}
+  .bar>#nav{order:3;flex-basis:100%;width:100%}
+  .bar>#nav.open{display:flex}
+}
+@media(max-width:700px){
+  .bar{align-items:center;flex-wrap:wrap;gap:.55rem}
+  .bar>.profile-menu{margin-left:auto}
+  .bar>.profile-menu .profile-dropdown{position:absolute;right:0;top:calc(100% + 8px)}
+  .match .groups button{aspect-ratio:5 / 6.5}
+}
