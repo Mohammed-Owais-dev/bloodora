@@ -120,3 +120,23 @@ button:disabled{opacity:.6;cursor:wait}
 @keyframes bank-card-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.blood-bank-page{padding:2rem 1rem}.bank-page-heading{align-items:stretch;flex-direction:column}.bank-locate-btn{width:100%}.bank-list{grid-template-columns:1fr}#map{height:290px;min-height:260px}}
 @media(prefers-reduced-motion:reduce){.bank-list-card{animation:none;transition:none}}
+
+
+/* Mobile header layout: keep the signed-in profile button outside the collapsed nav */
+.bar>.logo{order:0}
+.bar>.menu{order:1}
+.bar>#nav{order:2}
+.bar>.profile-menu{order:3;margin-left:auto;flex:0 0 auto;z-index:1200}
+.bar>.profile-menu .profile-trigger{width:44px;height:44px;min-width:44px;touch-action:manipulation}
+.bar>.profile-menu .profile-dropdown{right:0;top:calc(100% + 8px);max-width:min(240px,calc(100vw - 32px))}
+@media(max-width:1200px){
+  .bar>.logo{order:0}
+  .bar>.menu{order:1}
+  .bar>.profile-menu{order:2;margin-left:auto}
+  .bar>#nav{order:3;flex-basis:100%;width:100%}
+  .bar>#nav.open{display:flex}
+}
+@media(max-width:700px){
+  .bar{align-items:center;flex-wrap:wrap;gap:.55rem}
+  .bar>.profile-menu{margin-left:auto}
+}
