@@ -307,3 +307,39 @@
 .admin-bank-card-actions{flex-shrink:0}
 .admin-bank-empty{padding:1rem;border:1px dashed #e8b8c1;border-radius:12px;background:#fffafb;color:#76515a}
 @media(max-width:600px){.admin-bank-card{flex-direction:column;padding:1rem}.admin-bank-card-actions,.admin-bank-card-actions button{width:100%}}
+
+
+/* Optional per-bank blood group stock settings */
+.admin-bank-stock-option{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(125px,.8fr);
+  align-items:center;
+  gap:.55rem;
+  min-width:0;
+}
+.admin-bank-stock-option .admin-bank-group-option{
+  width:100%;
+  min-width:0;
+  justify-content:flex-start;
+}
+.admin-bank-stock-option select{
+  width:100%;
+  min-height:48px;
+  padding:.6rem .7rem;
+  border:1px solid #e8b8c1;
+  border-radius:10px;
+  background:#fff;
+  color:var(--wine);
+  font:700 .85rem Manrope,system-ui,sans-serif;
+}
+.admin-bank-stock-option select:disabled{
+  opacity:.48;
+  background:#f8f1f2;
+  cursor:not-allowed;
+}
+@media(max-width:650px){
+  .admin-bank-stock-option{grid-template-columns:minmax(0,1fr) minmax(110px,.85fr)}
+}
+@media(max-width:380px){
+  .admin-bank-stock-option{grid-template-columns:1fr}
+}
