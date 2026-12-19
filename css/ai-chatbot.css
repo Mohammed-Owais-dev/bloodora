@@ -257,3 +257,6 @@
 #bloodora-ai-widget .boa-mark{overflow:hidden;padding:0;background:#fff;border:1px solid #ffffff40}
 #bloodora-ai-widget .boa-welcome-icon{overflow:hidden;padding:0;border-radius:20px;background:#fff}
 #bloodora-ai-widget .boa-launcher .boa-avatar-image{border-radius:50%}
+
+/* Enlarge the logo artwork inside the floating launcher while keeping the button size unchanged. */
+#bloodora-ai-widget .boa-launcher .boa-avatar-image{transform:scale(1.55)}
