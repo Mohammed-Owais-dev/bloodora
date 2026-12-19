@@ -147,11 +147,11 @@
   // Load the floating BloodOra AI widget on every page that uses the shared navbar.
   const chatbotStyles = document.createElement('link');
   chatbotStyles.rel = 'stylesheet';
-  chatbotStyles.href = base + 'css/ai-chatbot.css?v=avatar-logo-20261219';
+  chatbotStyles.href = base + 'css/ai-chatbot.css?v=avatar-zoom-20261219';
   document.head.append(chatbotStyles);
 
   const chatbotScript = document.createElement('script');
-  chatbotScript.src = base + 'js/components/ai-chatbot.js?v=avatar-logo-20261219';
+  chatbotScript.src = base + 'js/components/ai-chatbot.js?v=avatar-zoom-20261219';
   chatbotScript.defer = true;
   document.body.append(chatbotScript);
 
