@@ -84,31 +84,22 @@
           if(editingBank)input.value=editingBank[name]??'';
           inputs[name]=input;wrap.append(input);form.append(wrap);
         }
-        // Optional inventory settings. Existing entries are preselected when editing.
+        // Optional inventory settings: checked groups are marked available.
         const stockFieldset=el('fieldset',null,'admin-bank-groups-fieldset');
         stockFieldset.append(el('legend','Blood group and stock settings (optional)'));
-        stockFieldset.append(el('p','Select only the blood groups this bank currently handles, then choose their availability. Leave all groups unchecked to save the bank without stock information. Unselected existing entries are left unchanged.','admin-bank-help'));
+        stockFieldset.append(el('p','Choose the blood groups available at this bank. Checked groups are marked Available. Leave all unchecked to skip stock settings.','admin-bank-help'));
         const groupOptions=el('div',null,'admin-bank-group-options');
         const stockInputs={};
         const groupOrder=['O+','O-','A+','A-','B+','B-','AB+','AB-'];
         const bankStock=editingBank?data.Inventory.filter(item=>item.bank_id===editingBank.id):[];
         for(const group of groupOrder){
           const current=bankStock.find(item=>String(item.blood_group).toUpperCase()===group);
-          const option=el('div',null,'admin-bank-stock-option');
           const checkLabel=el('label',null,'admin-bank-group-option');
-          const checkbox=el('input');checkbox.type='checkbox';checkbox.checked=!!current;checkbox.value=group;
+          const checkbox=el('input');checkbox.type='checkbox';checkbox.checked=current?.available===true;checkbox.value=group;
           const groupName=el('span',group);
           checkLabel.append(checkbox,groupName);
-          const availability=el('select');availability.name='stock_'+group;availability.setAttribute('aria-label',group+' stock availability');
-          for(const [value,label] of [['true','Available'],['false','Unavailable']]){
-            const opt=el('option',label);opt.value=value;availability.append(opt);
-          }
-          availability.value=current?.available===false?'false':'true';
-          availability.disabled=!checkbox.checked;
-          checkbox.addEventListener('change',()=>{availability.disabled=!checkbox.checked;});
-          option.append(checkLabel,availability);
-          groupOptions.append(option);
-          stockInputs[group]={checkbox,availability};
+          groupOptions.append(checkLabel);
+          stockInputs[group]=checkbox;
         }
         stockFieldset.append(groupOptions);
         form.append(stockFieldset);
@@ -136,10 +127,10 @@
               : await db.from('blood_banks').insert({...payload,verified:false}).select('id').single();
             if(result.error){message('Could not save blood bank: '+result.error.message);return;}
             const savedBankId=result.data.id;
-            const stockRows=groupOrder.filter(group=>stockInputs[group].checkbox.checked).map(group=>({
+            const stockRows=groupOrder.filter(group=>stockInputs[group].checked||bankStock.some(item=>String(item.blood_group).toUpperCase()===group)).map(group=>({
               bank_id:savedBankId,
               blood_group:group,
-              available:stockInputs[group].availability.value==='true',
+              available:stockInputs[group].checked,
               updated_at:new Date().toISOString()
             }));
             if(stockRows.length){
