@@ -16,7 +16,9 @@ function choose(group) {
   select.value = group;
   answer.textContent = `${/^(A|O)/.test(group) ? 'An' : 'A'} ${group} patient can receive from ${donors[group].join(', ')}.`;
 }
-for (const g of Object.keys(donors)) {
+// Display positive groups first, followed by negative groups for each type.
+const groupOrder = ['O+','O-','A+','A-','B+','B-','AB+','AB-'];
+for (const g of groupOrder) {
   select.add(new Option(g, g));
   const b = document.createElement('button');
   b.type = 'button';
